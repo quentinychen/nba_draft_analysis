@@ -1,0 +1,17 @@
+# Python's own cache files
+__pycache__/
+*.pyc
+
+# Virtual environment (your private copy of the packages)
+.venv/
+venv/
+
+# The SQLite database is rebuilt from the scripts, so we don't commit it.
+# Raw downloads are also regenerated. Keep the folder itself via .gitkeep.
+data/*
+!data/.gitkeep
+
+# Editor / OS clutter
+.DS_Store
+.vscode/
+.idea/

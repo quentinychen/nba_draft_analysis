@@ -1,0 +1,4 @@
+# Tells pytest where our code lives (src/) so tests can `import nba_draft`.
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
