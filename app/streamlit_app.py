@@ -18,7 +18,7 @@ from nba_draft.db import connect  # noqa: E402
 st.title("NBA Draft Value: draft picks")
 
 if not DB_PATH.exists():
-    st.info("No database yet. Run `python scripts/smoke_test_draft.py` first.")
+    st.info("No database yet. Run `python scripts/load_draft_classes.py` first.")
     st.stop()
 
 conn = connect()

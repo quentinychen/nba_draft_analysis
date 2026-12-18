@@ -56,3 +56,59 @@ smoke test, later pipeline scripts, the app and the tests.
 **Why:** the tests check our cleaning and saving logic using a 2-row fake
 draft, so they run anywhere in under a second and don't depend on the NBA
 site being up. The smoke test is the separate "does the internet part work" check.
+
+### D10. nba_api downloads run on a home computer, not the cloud
+**Why:** stats.nba.com silently ignores requests from cloud data centres
+(found 2026-12-18: the connection opens but no response comes back). The
+same smoke test worked first time on Quentin's laptop. So data pulls are run
+locally, and the code is built and tested offline in the cloud with fake data.
+
+### D11. Python 3.13 for the project
+**Why:** it's the newest version that every package we use has ready-made
+Windows builds for. Python 3.15 is installed too, but too new to rely on.
+
+---
+
+## 2026-12-18 · Step 2: load the 2010-2020 draft classes
+
+### D12. Wait 3 seconds between downloads, retry with growing waits
+**Options:** download as fast as possible; fixed pause; pause plus retries.
+**Why:** stats.nba.com throttles clients that send requests quickly, and
+sometimes just times out. Eleven downloads at 3 seconds apart is about a
+minute, so speed doesn't matter here. When a download fails we wait 5s,
+then 10s, then 20s before trying again ("exponential backoff"): if the site
+is struggling, hitting it again straight away usually makes things worse.
+After 4 tries we give up on that year and move on to the next.
+
+### D13. The loader is restartable: years already saved are skipped
+**Why:** if the run stops halfway (Wi-Fi drops, the site blocks us for a
+bit), you just run the same command again and it only downloads what's
+missing. `--refresh` forces a fresh download of every year. Saving is
+already an "upsert" (`save_draft_class` from step 1), so re-downloading never duplicates rows.
+
+### D14. Keep a raw CSV of each download in data/raw/
+**Why:** a copy of exactly what the NBA sent, which you can open in Excel,
+compare against the database, or reload from without hitting the site
+again. It's in `data/`, so it isn't committed (same reasoning as D4).
+
+### D15. Data checks report problems; they don't "fix" or reject data
+**Options:** silently drop odd rows; stop on any problem; report and look.
+**Why report:** some "problems" are real basketball facts. A draft with 59
+picks is usually a forfeited pick (a team punished for breaking league
+rules), not a download error. So each check prints PASS or LOOK with the
+details, and we decide case by case, writing the outcome in the step doc.
+The checks: every year present, 60 picks a year, no gaps in pick numbers,
+rounds are 1 or 2, every pick has a player ID and name, nobody listed
+twice, every pick has a team.
+
+### D16. Downloader and clock are passed in, so tests can fake them
+**Why:** `fetch_and_save_years(..., fetch=..., sleep=...)` uses the real
+nba_api download and real waiting by default, but the tests pass in a fake
+60-pick draft and a fake clock. That lets us test retries, pauses and
+restarts in under a second, from the cloud, with no internet. (This pattern
+is called "dependency injection".)
+
+### D17. Group by team_id, not team abbreviation
+**Why:** abbreviations change when teams rename or move (the real data has
+2012 "NOH" for the New Orleans Hornets, now the Pelicans, "NOP"). The NBA's
+`team_id` stays the same, so it's the safe key for joins and team totals.
