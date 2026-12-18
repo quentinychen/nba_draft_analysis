@@ -1,0 +1,10 @@
+# Python packages this project needs. Install them with:
+#   pip install -r requirements.txt
+#
+# Versions are pinned with ">=" floors (the oldest version we've tested with)
+# rather than exact pins, so installs keep working as packages get updates.
+
+nba_api>=1.12      # Free wrapper around the stats.nba.com website (draft, box scores, advanced stats)
+pandas>=2.2        # Tables in Python ("DataFrames"): load, clean, join and summarise data
+streamlit>=1.40    # Turns a Python script into a small web app (step 6 of the roadmap)
+pytest>=8.0        # Runs the automated tests in tests/
