@@ -1,0 +1,10 @@
+# Names the salary source spells differently from the NBA (and our database).
+# One line per spelling: the name as the salary source writes it, then our player_id.
+# Lines starting with # are notes and are ignored. See reference/README.md.
+source_name,player_id
+Enes Kanter,202683
+Moe Harkless,203090
+Dennis Schroeder,203471
+Timothe Luwawu,1627789
+Walter Tavares,204002
+Joseph Young,1626202
