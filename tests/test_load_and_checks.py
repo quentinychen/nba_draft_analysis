@@ -154,3 +154,10 @@ def test_summary_tables(conn):
     s = summarize(picks)
     assert list(s["picks_per_year"]["total"]) == [60, 60]
     assert s["where_from"].loc["College/University", "picks"] == 90   # 3 of every 4 picks
+
+
+def test_summary_labels_empty_sources(conn):
+    # The real data has a couple of picks whose source is "" rather than missing.
+    picks = load_clean_years(conn, [2010])
+    picks.loc[picks.overall_pick == 3, "organization_type"] = ""
+    assert summarize(picks)["where_from"].loc["(blank)", "picks"] == 1

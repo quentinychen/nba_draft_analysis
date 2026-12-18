@@ -21,7 +21,7 @@ anything else is built on top of it.
    saves, checks, prints the report and saves it to `data/draft_report.txt`.
 5. **`scripts/check_draft_data.py`**: re-runs the checks and summary
    without downloading anything.
-6. **`tests/test_load_and_checks.py`**: 9 offline tests using a fake
+6. **`tests/test_load_and_checks.py`**: 10 offline tests using a fake
    60-pick draft and a fake clock (no internet, under a second).
 
 ## The data checks, and why each one matters
@@ -50,7 +50,7 @@ From the repo folder:
 ```powershell
 git pull                                   # get the step 2 code
 .\.venv\Scripts\Activate.ps1               # prompt starts with (.venv)
-pytest                                     # 11 tests should pass
+pytest                                     # 12 tests should pass
 python scripts\load_draft_classes.py       # about a minute
 ```
 If some years fail (the site can be moody), run the same command again a
@@ -59,10 +59,32 @@ in the terminal, or open `data\draft_report.txt`, and `data\raw\draft_2015.csv`
 in Excel if you're curious.
 
 ## Results
-- Offline: 11 tests pass (2 from step 1, 9 new). A full dry run of the script
-  with fake data loaded 660 picks, all checks PASS, and a second run skipped
-  every year as expected.
-- Real data: _to fill in after the first run on Quentin's laptop._
+- Offline: 12 tests pass (2 from step 1, 10 new). A dry run with fake data
+  loaded 660 picks, and a second run skipped every year as expected.
+- **Real data (Quentin's laptop, 2026-12-18): 660 picks, all six checks PASS.**
+  Every draft from 2010 to 2020 has exactly 60 picks (30 per round), so no
+  forfeited picks in this window.
+- Every No. 1 pick matches reality: Wall, Irving, Davis, Bennett, Wiggins,
+  Towns, Simmons, Fultz, Ayton, Williamson, Edwards.
+
+### What the first look shows
+- **Where picks came from:** 535 college (81%), 118 international or other
+  club (18%), 5 high school or prep school, 2 blank. The international
+  share swings between 12% and 25% a year.
+- **Schools:** Kentucky (41 picks) is far ahead of Duke (27) and Kansas (18).
+- **Teams:** Philadelphia made 46 picks in 11 years, the most by a distance
+  (the "Process" years of stockpiling picks), then Boston (35).
+
+### Things to remember for later steps
+- **Two picks have a blank source** (one in 2016, one in 2018). Not a problem
+  now; the summary labels them "(blank)". Worth a look if we ever group by
+  college.
+- **Team abbreviations are as of the draft.** 2012's No. 1 pick shows "NOH"
+  (New Orleans Hornets), the team that is now the Pelicans ("NOP"). Use
+  `team_id`, which doesn't change, when joining or grouping by team.
+- The team is who *made* the pick on draft night. Draft-night trades mean
+  that's not always where the player started their rookie deal, which
+  matters for step 3.
 
 ## What's next (step 3)
 Rookie salaries and second contracts. nba_api has no salary data, so we

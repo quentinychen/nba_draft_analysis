@@ -142,6 +142,13 @@ def summarize(picks: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """A handful of small tables that describe the draft classes."""
     out = {}
 
+    # Some sources are an empty string rather than missing (found in the real
+    # 2016 and 2018 data). Label both the same way so they show up readably.
+    picks = picks.copy()
+    for col in ["organization", "organization_type"]:
+        blank = picks[col].isna() | (picks[col].astype(str).str.strip() == "")
+        picks.loc[blank, col] = "(blank)"
+
     # How many picks per year, split by round.
     out["picks_per_year"] = (
         picks.pivot_table(index="draft_year", columns="round_number",
@@ -152,17 +159,17 @@ def summarize(picks: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
     # Where players came from: college, international club, etc.
     out["where_from"] = (
-        picks["organization_type"].fillna("(blank)").value_counts().rename("picks").to_frame()
+        picks["organization_type"].value_counts().rename("picks").to_frame()
     )
 
     # Same, as a share of each year's draft (shows trends like more international picks).
-    share = pd.crosstab(picks["draft_year"], picks["organization_type"].fillna("(blank)"),
+    share = pd.crosstab(picks["draft_year"], picks["organization_type"],
                         normalize="index")
     out["where_from_by_year_pct"] = (share * 100).round(0).astype(int)
 
     # Schools / clubs that produced the most picks.
     out["top_organizations"] = (
-        picks["organization"].fillna("(blank)").value_counts().head(10).rename("picks").to_frame()
+        picks["organization"].value_counts().head(10).rename("picks").to_frame()
     )
 
     # Teams that made the most picks (trades move picks around a lot).

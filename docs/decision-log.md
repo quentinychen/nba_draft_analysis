@@ -107,3 +107,8 @@ nba_api download and real waiting by default, but the tests pass in a fake
 60-pick draft and a fake clock. That lets us test retries, pauses and
 restarts in under a second, from the cloud, with no internet. (This pattern
 is called "dependency injection".)
+
+### D17. Group by team_id, not team abbreviation
+**Why:** abbreviations change when teams rename or move (the real data has
+2012 "NOH" for the New Orleans Hornets, now the Pelicans, "NOP"). The NBA's
+`team_id` stays the same, so it's the safe key for joins and team totals.

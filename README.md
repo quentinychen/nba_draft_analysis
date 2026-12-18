@@ -14,7 +14,7 @@ with what a player taken at that pick usually does:
 | Step | What | Status |
 |------|------|--------|
 | 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
-| 2 | Draft data for 2010-2020, with data-quality checks | in progress: code ready, first full load to run ([step 2](docs/steps/02-draft-data.md)) |
+| 2 | Draft data for 2010-2020, with data-quality checks | ✅ 660 picks loaded, all checks pass ([step 2](docs/steps/02-draft-data.md)) |
 | 3 | Rookie salaries + second contract / extension | |
 | 4 | Production stats (box score, TS%, advanced) | |
 | 5 | Per-pick baselines and grades | |
