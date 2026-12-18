@@ -36,7 +36,32 @@ stats.nba.com --(nba_api)--> pandas DataFrame --(clean_draft_frame)--> SQLite ta
 
 ## Results
 - Offline tests: 2 passed.
-- Smoke test against stats.nba.com: see the PR description for status.
+- Smoke test against stats.nba.com: **passed** on Quentin's Windows laptop
+  (2026-12-18, Python 3.13). It printed the 2015 top picks read back from
+  SQLite: #1 Karl-Anthony Towns (MIN, Kentucky), #2 D'Angelo Russell,
+  #3 Jahlil Okafor, #4 Kristaps Porziņģis (CB Sevilla), and so on.
+  Accented names like Porziņģis came through intact.
+- The same smoke test **failed from the cloud build server**: stats.nba.com
+  accepts the connection but never answers requests from cloud data centres.
+  So every nba_api download in this project runs on a home computer.
+
+## Windows setup notes (what actually worked)
+Run these one at a time in PowerShell or the VS Code terminal, from the repo folder:
+```powershell
+py -3.13 -m venv .venv                      # make the virtual environment with Python 3.13
+Set-ExecutionPolicy -Scope Process Bypass   # allow scripts in this terminal only
+.\.venv\Scripts\Activate.ps1               # prompt now starts with (.venv)
+pip install -r requirements.txt
+pytest
+python scripts\smoke_test_draft.py
+```
+- **Why 3.13 and not the newer 3.15:** packages like pandas publish
+  ready-made Windows builds for each Python version a while after it comes
+  out. On a brand-new version, pip may try to compile them and fail.
+- **What a virtual environment is:** a `.venv` folder inside the project with
+  its own Python and packages, so projects can't break each other's versions.
+  "Activating" it points the terminal at that folder's Python.
+- `pytest` "not recognized" means the venv isn't active in that terminal.
 
 ## Things to know
 - stats.nba.com throttles or blocks rapid requests and some cloud servers.

@@ -56,3 +56,13 @@ smoke test, later pipeline scripts, the app and the tests.
 **Why:** the tests check our cleaning and saving logic using a 2-row fake
 draft, so they run anywhere in under a second and don't depend on the NBA
 site being up. The smoke test is the separate "does the internet part work" check.
+
+### D10. nba_api downloads run on a home computer, not the cloud
+**Why:** stats.nba.com silently ignores requests from cloud data centres
+(found 2026-12-18: the connection opens but no response comes back). The
+same smoke test worked first time on Quentin's laptop. So data pulls are run
+locally, and the code is built and tested offline in the cloud with fake data.
+
+### D11. Python 3.13 for the project
+**Why:** it's the newest version that every package we use has ready-made
+Windows builds for. Python 3.15 is installed too, but too new to rely on.

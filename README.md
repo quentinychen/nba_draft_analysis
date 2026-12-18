@@ -22,7 +22,7 @@ with what a player taken at that pick usually does:
 
 ## Quick start
 
-You need Python 3.10 or newer.
+You need Python 3.10 or newer (we use 3.13). On Windows, see the setup notes in [docs/steps/01-setup.md](docs/steps/01-setup.md).
 
 ```bash
 # 1. Make a virtual environment (a private folder of packages for this project)
