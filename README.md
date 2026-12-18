@@ -13,8 +13,8 @@ with what a player taken at that pick usually does:
 
 | Step | What | Status |
 |------|------|--------|
-| 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ this PR |
-| 2 | Draft data for 2010-2020 | next |
+| 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
+| 2 | Draft data for 2010-2020, with data-quality checks | in progress: code ready, first full load to run ([step 2](docs/steps/02-draft-data.md)) |
 | 3 | Rookie salaries + second contract / extension | |
 | 4 | Production stats (box score, TS%, advanced) | |
 | 5 | Per-pick baselines and grades | |
@@ -35,10 +35,16 @@ pip install -r requirements.txt
 # 3. Run the offline tests (no internet needed)
 pytest
 
-# 4. Pull the 2015 draft from stats.nba.com into data/nba_draft.db
+# 4. Pull the 2015 draft from stats.nba.com into data/nba_draft.db (quick check)
 python scripts/smoke_test_draft.py
 
-# 5. Look at it in a web page
+# 5. Load every draft class 2010-2020 and run the data checks (about a minute)
+python scripts/load_draft_classes.py
+
+# 6. Re-run just the checks and summary later, without downloading
+python scripts/check_draft_data.py
+
+# 7. Look at it in a web page
 streamlit run app/streamlit_app.py
 ```
 
@@ -46,11 +52,11 @@ streamlit run app/streamlit_app.py
 
 ```
 app/        Streamlit web app (step 6; a simple placeholder for now)
-data/       The SQLite database and any downloads. Not committed to git.
+data/       The SQLite database, raw CSV downloads (data/raw/) and reports. Not committed to git.
 docs/       Decision log, schema notes, and a write-up of each step
-scripts/    Things you run by hand, like the smoke test
+scripts/    Things you run by hand: the smoke test, the step 2 loader and checks
 sql/        schema.sql: the database tables
-src/nba_draft/  The project's Python code (config, database, data fetching)
+src/nba_draft/  The project's Python code (config, database, data fetching, data checks)
 tests/      Automated tests, run with `pytest`
 ```
 
@@ -59,3 +65,4 @@ tests/      Automated tests, run with `pytest`
 - [docs/decision-log.md](docs/decision-log.md): every choice we made and why
 - [docs/schema.md](docs/schema.md): what each database table holds
 - [docs/steps/01-setup.md](docs/steps/01-setup.md): plain-language walkthrough of step 1
+- [docs/steps/02-draft-data.md](docs/steps/02-draft-data.md): step 2, loading and checking the draft classes
