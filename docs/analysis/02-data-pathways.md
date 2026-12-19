@@ -88,11 +88,18 @@ these sources has their pre-draft stats. A pre-draft model would have to
 handle them separately or leave them out. That matters, because several
 of the biggest steals in our data are international picks.
 
-**Verdict:** needed for the prospect question, and CollegeBasketballData
-is the one to use because its terms are clear. It's the biggest job on
-the list, so do it after the cheaper steps. Use Sundberg's team data only
-if we want strength of schedule, and only if its license allows. Use
-BartTorvik only if he says yes.
+**Verdict (decided by Quentin, 2026-12-19): use BartTorvik for college
+player stats.** It has the best free per-player college numbers,
+including defensive BPM, which is the closest thing to a college
+defensive number. Its player data starts around 2008, so it covers every
+one of our drafts. It publishes no terms of use, so we keep it to what this
+project already does with every source: personal, non-commercial use,
+download each season once and politely (pauses between requests), keep the
+raw files in `data/` (not committed), and credit barttorvik.com in the
+README. barttorvik.com isn't on the cloud network's allowed list, so the
+download runs on the laptop like step 4. CollegeBasketballData stays the
+backup if Torvik's files change or disappear. Use Sundberg's team data
+only if we want strength of schedule, and only if its license allows.
 
 One correction to the list Quentin found: the Sundberg dataset is team
 data, not player data, so it can't give a player's college numbers on
@@ -120,8 +127,8 @@ to read.
 | 1 | **B. Combine measurements** | cheapest; all 11 drafts; helps both questions; gives size so wings and bigs can be compared fairly | 1 evening, 22 calls |
 | 2 | **A. On/off + defended FG% + hustle** | goes straight at the defense hole found in analysis 1; re-run analysis 1 with them added | 2-3 evenings, ~520 calls (~40 min on the laptop) |
 | 3 | **E. Streamlit app** | everything so far in one place, before the biggest data job | 2-3 evenings |
-| 4 | **C. College stats from CollegeBasketballData** | needed for judging prospects before the draft; the most work (API key, name matching) | 3-4 evenings |
-| later | Matchups, lineups, BartTorvik (if he agrees), Sundberg team strength | add only if steps 1-4 leave a clear gap | |
+| 4 | **C. College stats from BartTorvik** (CollegeBasketballData as backup) | needed for judging prospects before the draft; the most work (name matching) | 3-4 evenings |
+| later | Matchups, lineups, Sundberg team strength | add only if steps 1-4 leave a clear gap | |
 
 Steps 1 and 2 are swappable: if the defense question is what you're most
 curious about, start with 2.

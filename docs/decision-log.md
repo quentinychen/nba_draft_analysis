@@ -361,3 +361,13 @@ about 1,350 a season: a real rotation player. Top 10% of 660 picks is
 **Why:** this finds the players coaches trusted although the box score
 rates them average or below (Barnes, KCP, Bradley, Smart, Anunoby), so we
 can ask what they looked like early, separately from stars.
+
+### D43. College player stats will come from BartTorvik
+**Decided by Quentin, 2026-12-19** (see docs/analysis/02-data-pathways.md).
+**Why:** the best free per-player college numbers, opponent-adjusted,
+with defensive BPM, back to about 2008 (all our drafts).
+**Trade-off:** barttorvik.com publishes no terms of use, unlike
+CollegeBasketballData, whose terms clearly allow this. So we treat it like
+our other sources: personal and non-commercial, each season downloaded
+once with pauses, raw files kept out of git, and the site credited.
+CollegeBasketballData is the backup.
