@@ -371,3 +371,32 @@ CollegeBasketballData, whose terms clearly allow this. So we treat it like
 our other sources: personal and non-commercial, each season downloaded
 once with pauses, raw files kept out of git, and the site credited.
 CollegeBasketballData is the backup.
+
+## Step 7: draft combine
+
+### D44. Combine data from nba_api's DraftCombineStats, 2009-2026, every attendee kept
+**Why:** same source and terms as step 4, carries the NBA player ID (no
+name matching), and one call per year returns measurements and drills
+together. **Every attendee, not just our picks:** undrafted players and
+2021-2026 prospects cost nothing extra and let us look up current
+prospects later, so `combine_measurements` has no foreign key to
+`players`. **Combine year comes from the year we asked for**, not the
+source's SEASON text, and a data check confirms that most picks measured
+in their draft year.
+
+### D45. One combine row per pick: the latest one held no later than his draft
+**Why:** that's what teams had in front of them when they picked him. A
+combine after his draft year would be a different (undrafted, re-entering)
+situation.
+
+### D46. A measurement only counts as a signal if it's consistent: same sign and 0.10+ in both halves of the drafts
+**Why:** the pipeline was first tested on random numbers, which produced
+correlations up to 0.12 in a half and up to 0.30 in a size group. A rule
+of "both halves, same direction" filters most noise out. Size-group
+results need to be well above 0.30 to mean anything on their own.
+
+### D47. Size groups by barefoot height: guards under 6'4", wings 6'4"-6'8", bigs 6'8"+
+**Why:** a rough position that the combine itself gives us for every
+attendee (listed positions are inconsistent, e.g. 'SF-SG'). Wingspan or
+agility can matter for one group and not another, and the defensive-wing
+question is about wings.

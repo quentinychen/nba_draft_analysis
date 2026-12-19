@@ -200,8 +200,8 @@ def pick_adjusted_correlation(df: pd.DataFrame, feature: str, outcome: str) -> t
     the same pick, does the one with more X go on to more Y?"
     """
     m = df[[feature, outcome, "overall_pick"]].dropna()
-    if len(m) < 10:
-        return float("nan"), float("nan"), len(m)
+    if len(m) < 10 or m[feature].nunique() < 2 or m[outcome].nunique() < 2:
+        return float("nan"), float("nan"), len(m)   # too few players, or nothing varies
     raw = m[feature].corr(m[outcome], method="spearman")
     rx = _remove_pick_effect(m[feature], m["overall_pick"])
     ry = _remove_pick_effect(m[outcome], m["overall_pick"])
