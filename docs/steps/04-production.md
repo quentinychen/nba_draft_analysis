@@ -113,8 +113,60 @@ If some downloads fail, run `python scripts\load_stats.py` again: saved
 files are skipped. `--offline` rebuilds the tables from the saved files
 without downloading; `--refresh` downloads everything again.
 
-## Results
-*To be filled in after the first real run on Quentin's laptop.*
+## Results (real data, 2026-12-19)
+Run on Quentin's laptop: all 32 downloads worked on the first try.
+
+- **3,578 player-seasons** for our 660 picks. **594 picks** played at least
+  one game on their rookie deal.
+- **5 of 6 checks PASS.** Our TS% matched the NBA's on all 3,139
+  player-seasons compared, so the shot columns are lined up correctly.
+- The one LOOK is a real answer, not a bug: two first-round picks never
+  played in the NBA. **Livio Jean-Charles** (2013 #28) and **Nikola
+  Milutinov** (2015 #26) were "draft and stash" picks who stayed in Europe.
+
+### Rookie-deal production by pick range
+Rates are medians of players with 500+ minutes on the rookie deal.
+
+| picks | % who played | avg games | avg minutes | min/game | pts per 36 | TS% | PIE |
+|---|---|---|---|---|---|---|---|
+| 1-5 | 100 | 242 | 6,837 | 28.7 | 17.6 | .544 | .098 |
+| 6-10 | 100 | 252 | 6,240 | 25.5 | 14.8 | .532 | .087 |
+| 11-20 | 100 | 209 | 4,635 | 20.6 | 14.4 | .534 | .087 |
+| 21-30 | 98 | 168 | 3,431 | 18.0 | 13.7 | .538 | .087 |
+| 31-45 | 92 | 109 | 1,915 | 16.3 | 12.8 | .537 | .079 |
+| 46-60 | 69 | 51 | 763 | 14.6 | 12.8 | .533 | .077 |
+
+What it shows:
+- **Playing time falls off steadily with the pick**: a top-5 pick plays
+  about 9 times the minutes of a pick in the 46-60 range.
+- **Shooting efficiency barely moves.** Median TS% is .53-.54 in every
+  range, so efficiency alone doesn't separate high and low picks.
+- **PIE is flat from pick 6 to pick 30** (.087), then drops for
+  second-rounders. Top-5 picks stand clearly above everyone else.
+- Late first-rounders who get on the floor produce about like picks 6-20,
+  which fits the "production per dollar" idea: they cost much less.
+
+### Standouts
+- **Highest PIE on the rookie deal** (3,000+ minutes): Luka Dončić, Karl-Anthony
+  Towns, Anthony Davis, Nikola Jokić, Zion Williamson. Nearly every top-15
+  name got a max next deal. The exception is **Robert Williams III** (2018
+  #27): 11th in PIE, but his next deal was rotation money.
+- **Best second-rounders**: Jokić (#41), Willy Hernangómez (#35), Isaiah
+  Thomas (#60), Mitchell Robinson (#36), Daniel Gafford (#38), Jalen
+  Brunson (#33). Several (Hernangómez, Richaun Holmes, Nick Richards)
+  produced well but were paid only minimum money next: possible
+  market misses for step 5 to look at.
+
+### The 55 data gaps
+- **49 → `out_of_league`**: no NBA games in either of the 2 seasons after
+  the rookie deal (e.g. Jarrett Culver, Sekou Doumbouya, Aleksej
+  Pokusevski, Kira Lewis Jr.).
+- **6 → `played_pay_unknown`**: James Wiseman, Killian Hayes, Precious
+  Achiuwa, Malachi Flynn, KJ Martin, Sam Merrill. They played in 2024-25,
+  so they were paid, but the salary source doesn't say how much. Adding
+  their 2024-25 pay to `reference/salary_additions.csv` would give them a
+  real tier.
+- **0** are still `data_gap`.
 
 ## Known limits
 - **Traded players** have one combined line per season; the team shown is

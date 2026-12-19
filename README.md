@@ -16,7 +16,7 @@ with what a player taken at that pick usually does:
 | 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
 | 2 | Draft data for 2010-2020, with data-quality checks | ✅ 660 picks loaded, all checks pass ([step 2](docs/steps/02-draft-data.md)) |
 | 3 | Rookie salaries + second contract / extension | ✅ built, 601 of 660 picks have salary data ([step 3](docs/steps/03-salaries.md)) |
-| 4 | Production stats (box score, TS%, advanced) | 🔧 built, waiting for the first real run ([step 4](docs/steps/04-production.md)) |
+| 4 | Production stats (box score, TS%, advanced) | ✅ 3,578 player-seasons loaded, 5 of 6 checks pass (the 6th flags 2 real stash picks) ([step 4](docs/steps/04-production.md)) |
 | 5 | Per-pick baselines and grades | |
 | 6 | Streamlit app | placeholder page exists |
 
