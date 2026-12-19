@@ -500,3 +500,14 @@ draft, which is nothing next to the 1-4 year age gaps we compare. The
 2020 draft was held in November (COVID), so 2020 ages are about five
 months too young; all 2020 picks are shifted alike, so rankings within
 the class don't change.
+
+## Step 13: team context
+
+### D61. Team context from NBA standings and each team-season's head coach
+**Why:** both come from stats.nba.com, like the rest of our NBA data, with
+team IDs that match ours. The coach table lists the coach at season's
+end, so a mid-season firing counts as a change that season. Coaching
+changes are counted on the player's rookie team over his first two
+seasons whether or not he was still there, because counting only seasons
+he played would give players who washed out fewer chances to "see" a
+change and bias the result.

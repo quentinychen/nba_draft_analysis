@@ -28,6 +28,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 10 | Pre-draft prospect score and best-player-available board (college seasons through 2026-27 from barttorvik.com) | 🔧 built; college numbers alone don't beat the real draft order ([step 10](docs/steps/10-prospect-board.md)) |
 | 11 | College shot profile (3-point, rim, mid-range rates; FT rate; FG% by zone) | ✅ priced into the pick; only wing FT% holds up, as a tie-breaker ([step 11](docs/steps/11-shot-profile.md)) |
 | 12 | Exact age at the draft vs college class | 🔧 built; rough-age test says younger is priced in, exact age a slightly better input than class; needs laptop run ([step 12](docs/steps/12-age-at-draft.md)) |
+| 13 | Team context: drafting team's record, coaching changes, early trades | 🔧 built; early trades go with worse careers (a symptom, not a cause); record and coaches need laptop run ([step 13](docs/steps/13-team-context.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
@@ -95,6 +96,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/10-prospect-board.md](docs/steps/10-prospect-board.md): step 10, the pre-draft prospect score and board
 - [docs/steps/11-shot-profile.md](docs/steps/11-shot-profile.md): step 11, college shot profile
 - [docs/steps/12-age-at-draft.md](docs/steps/12-age-at-draft.md): step 12, age at the draft
+- [docs/steps/13-team-context.md](docs/steps/13-team-context.md): step 13, team context
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 
