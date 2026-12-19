@@ -55,9 +55,41 @@ With that:
 
 The real birthdates will settle whether age passes the consistency rule.
 
-## Real results (laptop run)
+## Real results (laptop run, 2026-12-19)
 
-_To be filled in after the laptop run._
+Birthdates found for 507 of 531 college picks (the rest are mostly picks
+who never played in the NBA). Average age at the draft: freshmen 19.6,
+sophomores 20.7, juniors 21.7, seniors 22.7. Youngest: Talen Horton-Tucker
+18.6, Devin Booker 18.7, Ike Anigbogu 18.7, Michael Kidd-Gilchrist 18.7,
+Aaron Gordon 18.8.
+
+| | 2010-15 raw | after pick | 2016-20 raw | after pick |
+|---|---|---|---|---|
+| exact age | -0.41 | -0.11 | -0.30 | +0.02 |
+| young for his class | -0.25 | -0.20 | -0.09 | -0.01 |
+| class year | -0.36 | +0.00 | -0.29 | +0.02 |
+
+Step 10's honest test (players with a known age):
+
+| model | tested 2016-20 | tested 2010-15 |
+|---|---|---|
+| class year (step 10) | +0.33, beyond pick -0.04 | +0.40, beyond pick +0.07 |
+| exact age instead | +0.35, beyond pick -0.03 | +0.43, beyond pick +0.14 |
+| both | +0.35, beyond pick -0.04 | +0.43, beyond pick +0.12 |
+
+**What this means:**
+- **Younger is much better, and teams know it.** Raw, age is one of the
+  strongest pre-draft numbers we've seen (-0.30 to -0.41). After the pick
+  it mostly disappears, and it doesn't pass the consistency rule.
+- **"Young for his class" mattered in the 2010-15 drafts (-0.20) but not
+  in 2016-20 (-0.01).** One reading: teams caught on. Through the
+  mid-2010s, a 19-year-old sophomore looked like any other sophomore;
+  since then front offices have leaned hard on age, so the edge is gone.
+  This is a guess, not something this data can prove.
+- **Exact age is a slightly better model input than class** (about +0.02
+  to +0.03 in the honest test). That's small, and current prospects don't
+  have NBA birthdates, so the board keeps class year. If a source of
+  prospect birthdates turns up, swap it in.
 
 ## A limit for the board
 Current college players don't have NBA birthdates yet, so the board
