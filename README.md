@@ -22,7 +22,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 4 | Production stats (box score, TS%, advanced) | ✅ 3,578 player-seasons loaded, 5 of 6 checks pass (the 6th flags 2 real stash picks) ([step 4](docs/steps/04-production.md)) |
 | 5 | Per-pick baselines and grades | ✅ every pick graded on production, market and value; all 5 checks pass ([step 5](docs/steps/05-grades.md)) |
 | 6 | Streamlit app | placeholder page exists |
-| 7 | Draft combine measurements (height, wingspan, vertical, agility) | 🔨 built, waiting for the first run on the laptop ([step 7](docs/steps/07-combine.md)) |
+| 7 | Draft combine measurements (height, wingspan, vertical, agility) | ✅ 460 of 660 picks measured; no measurement predicts a career once the pick is known ([step 7](docs/steps/07-combine.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
