@@ -304,6 +304,10 @@ def add_college_features(df: pd.DataFrame) -> pd.DataFrame:
     df["major_conf"] = df["conf"].isin(MAJOR_CONFERENCES).astype(int)
     df["three_rate"] = df["three_a"] / (df["three_a"] + df["two_a"]).where(lambda s: s > 0)
     df["ast_tov"] = df["ast"] / df["tov"].where(df["tov"] > 0)
+    # Step 11 shot profile: where his shots came from (shares of all field-goal attempts).
+    fga = (df["three_a"] + df["two_a"]).where(lambda s: s > 0)
+    df["rim_rate"] = (df["rim_a"] if "rim_a" in df else np.nan) / fga
+    df["mid_rate"] = 1 - df["rim_rate"] - df["three_rate"]
     return df
 
 

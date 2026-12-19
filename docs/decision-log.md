@@ -480,3 +480,13 @@ minutes. Scoring walk-ons with 3 games would be guessing outside what it
 has seen. 40% of team minutes is roughly a starter or main rotation
 player; 5 games because the current season is only a month old in
 December.
+
+## Step 11: college shot profile
+
+### D59. Shot profile is also tested inside three size groups
+**Why:** the same number means different things by position: a big taking
+3s is unusual, a guard taking 3s isn't. Height (listed college inches) is
+the only position measure every player has, so the groups are guards (6-5
+and under), wings (6-6 to 6-8) and bigs (6-9 and up), about 175 players
+each. Testing 21 combinations makes luck more likely, so a hint that
+passes also needs a basketball reason before we lean on it.
