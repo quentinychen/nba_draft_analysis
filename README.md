@@ -84,6 +84,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/04-production.md](docs/steps/04-production.md): step 4, production stats and the rookie-deal summary
 - [docs/steps/05-grades.md](docs/steps/05-grades.md): step 5, how every pick is graded, and the first results
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
+- [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 
 ## Data sources
 
