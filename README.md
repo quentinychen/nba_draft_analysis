@@ -28,7 +28,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 10 | Pre-draft prospect score and best-player-available board (college seasons through 2026-27 from barttorvik.com) | ✅ board for 2026-27 and scores for the 2024-26 classes; college numbers alone don't beat the real draft order (+0.32 vs +0.55 on new players) ([step 10](docs/steps/10-prospect-board.md)) |
 | 11 | College shot profile (3-point, rim, mid-range rates; FT rate; FG% by zone) | ✅ priced into the pick; only wing FT% holds up, as a tie-breaker ([step 11](docs/steps/11-shot-profile.md)) |
 | 12 | Exact age at the draft vs college class | 🔧 built; rough-age test says younger is priced in, exact age a slightly better input than class; needs laptop run ([step 12](docs/steps/12-age-at-draft.md)) |
-| 13 | Team context: drafting team's record, coaching changes, early trades | 🔧 built; early trades go with worse careers (a symptom, not a cause); record and coaches need laptop run ([step 13](docs/steps/13-team-context.md)) |
+| 13 | Team context: drafting team's record, coaching changes, early trades | ✅ team record and coaching changes don't matter beyond the pick; bad teams give rookies more minutes (-0.33), which inflates early scores; early trades are a symptom ([step 13](docs/steps/13-team-context.md)) |
 | 14 | Injuries and games missed in college | ✅ missing college games doesn't predict busts; injured picks who slid were often bargains ([step 14](docs/steps/14-games-missed.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
