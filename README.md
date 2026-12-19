@@ -15,7 +15,7 @@ with what a player taken at that pick usually does:
 |------|------|--------|
 | 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
 | 2 | Draft data for 2010-2020, with data-quality checks | ✅ 660 picks loaded, all checks pass ([step 2](docs/steps/02-draft-data.md)) |
-| 3 | Rookie salaries + second contract / extension | |
+| 3 | Rookie salaries + second contract / extension | ✅ built, 601 of 660 picks have salary data ([step 3](docs/steps/03-salaries.md)) |
 | 4 | Production stats (box score, TS%, advanced) | |
 | 5 | Per-pick baselines and grades | |
 | 6 | Streamlit app | placeholder page exists |
@@ -44,7 +44,10 @@ python scripts/load_draft_classes.py
 # 6. Re-run just the checks and summary later, without downloading
 python scripts/check_draft_data.py
 
-# 7. Look at it in a web page
+# 7. Step 3: salaries and the market verdict (a few seconds, works anywhere)
+python scripts/load_salaries.py
+
+# 8. Look at it in a web page
 streamlit run app/streamlit_app.py
 ```
 
@@ -54,9 +57,10 @@ streamlit run app/streamlit_app.py
 app/        Streamlit web app (step 6; a simple placeholder for now)
 data/       The SQLite database, raw CSV downloads (data/raw/) and reports. Not committed to git.
 docs/       Decision log, schema notes, and a write-up of each step
-scripts/    Things you run by hand: the smoke test, the step 2 loader and checks
+reference/  Small hand-made corrections that are committed (e.g. name spellings)
+scripts/    Things you run by hand: the smoke test, the step 2 and step 3 loaders, checks
 sql/        schema.sql: the database tables
-src/nba_draft/  The project's Python code (config, database, data fetching, data checks)
+src/nba_draft/  The project's Python code (config, database, draft and salary loading, data checks)
 tests/      Automated tests, run with `pytest`
 ```
 
@@ -66,3 +70,11 @@ tests/      Automated tests, run with `pytest`
 - [docs/schema.md](docs/schema.md): what each database table holds
 - [docs/steps/01-setup.md](docs/steps/01-setup.md): plain-language walkthrough of step 1
 - [docs/steps/02-draft-data.md](docs/steps/02-draft-data.md): step 2, loading and checking the draft classes
+- [docs/steps/03-salaries.md](docs/steps/03-salaries.md): step 3, salaries, rookie deals and the market verdict
+
+## Data sources
+
+- **Draft and stats:** stats.nba.com, through [nba_api](https://github.com/swar/nba_api).
+- **Salaries and salary cap:** the published dataset at
+  [gabriel1200/site_Data](https://github.com/gabriel1200/site_Data). We download
+  it for personal analysis and don't republish it (see decision D18).

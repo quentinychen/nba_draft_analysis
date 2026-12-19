@@ -112,3 +112,79 @@ is called "dependency injection".)
 **Why:** abbreviations change when teams rename or move (the real data has
 2012 "NOH" for the New Orleans Hornets, now the Pelicans, "NOP"). The NBA's
 `team_id` stays the same, so it's the safe key for joins and team totals.
+
+---
+
+## 2026-12-18 · Step 3: rookie salaries and the market verdict
+
+### D18. Salaries come from a published dataset on GitHub, not from scraping
+**Options considered:**
+
+| Source | Good | Bad |
+|---|---|---|
+| Basketball-Reference | Reliable, full salary history per player | Its data-use page forbids building tools from scraped data and it blocks bots; one page per player = 600+ requests |
+| Spotrac | The most detailed contract terms (years, options, guarantees) | Terms forbid scraping; sits behind bot protection |
+| HoopsHype / ESPN salary pages | One page per season, not per player | Terms restrict automated collection; layouts change; names only, no NBA IDs |
+| Published dataset ([gabriel1200/site_Data](https://github.com/gabriel1200/site_Data)) | Already collected; **carries the NBA's own player ID** on most rows, so it joins straight onto our database; 3 plain CSV files we download once | Maintained by one hobbyist; no licence file; **no 2024-25 season**; a few rows missing or without IDs |
+
+**Why the published dataset:** we don't scrape anyone's site: three files,
+downloaded once, from GitHub, which is built for serving files. The NBA IDs
+make the join reliable instead of guessing by name. Its gaps are measurable
+(the salary report lists them) and fixable by hand (D25). Salaries are facts
+and this is a personal, non-commercial project, but the files aren't ours to
+republish, so they stay in `data/` (not committed) and the README credits
+the source. Its own scripts show its recent data was gathered from Spotrac.
+
+### D19. Seasons are written '2015-16'
+**Why:** the salary source names a season by the year it ends (2016), but
+nba_api (step 4) uses '2015-16'. We convert once on the way in, so every
+table in the database agrees and step 4 can join on `season` directly.
+
+### D20. Link salary rows by NBA ID first, by name only when it's safe
+**Why:** 85% of the rows we use carry the NBA ID. For the rest, a name is
+only used when it can't be two people: names shared by two of our picks
+(two Justin Jacksons were drafted in 2017 and 2018) and names used by an
+older player (the source has a different ID for that name) are skipped.
+A row left out shows up in the report; a row given to the wrong player
+would quietly corrupt the numbers. Names are compared without accents,
+dots or "Jr./II" (`normalize_name`).
+
+### D21. The rookie deal = a player's first 4 paid seasons
+**Options:** read the actual contract terms (not in our data); use "first 4
+seasons after the draft"; use "first 4 paid seasons".
+**Why first 4 paid seasons:** first-round rookie-scale deals are 4 seasons
+(2 guaranteed + 2 team options). Counting from the first *paid* season
+handles "draft and stash" players who stayed overseas a few years (Nikola
+Mirotic, Bogdan Bogdanović). Second-round deals vary, so we use the same
+4-season window for everyone, which makes picks comparable. The window ends
+early if pay more than doubles *and* reaches 5% of the cap: a new contract
+has started (Nikola Jokić signed his big deal in his 4th season).
+
+### D22. The verdict = next season's pay as a share of the salary cap
+**Why a share, not dollars:** the cap went from $58M (2011-12) to $155M
+(2025-26). John Wall's $13.7M in 2014-15 was a max contract; the same
+dollars in 2024-25 are role-player money. Tiers: under 5% minimum, 5-12%
+rotation, 12-20% starter, 20%+ max or near-max. 20% (not 25%) because
+extensions are signed a year early and the cap usually grows before they
+start, so real max deals show up at 21-25% (Wall 22%, Kyrie Irving 23%).
+The thresholds are in `config.py`, so they're easy to change.
+
+### D23. Say "we don't know" instead of guessing
+**Why:** the source has no 2024-25 season at all. A player with no pay found
+right after his rookie deal is only called `out_of_league` when both
+seasons we look at have data. Otherwise he's `data_gap`. `too_early` means
+the season after his rookie deal hasn't been played (or isn't in the data)
+yet. Step 4's game logs can settle most `data_gap` cases: if a player
+appeared in NBA games in 2024-25, he was paid.
+
+### D24. The step 3 tables are rebuilt from scratch on every run
+**Why:** unlike the draft (downloaded once per year), these tables are
+*worked out* from the raw files by rules we may tweak. Emptying and refilling
+them in one transaction means a rule change always shows up in full, with
+no leftover rows from an older rule.
+
+### D25. Hand-made corrections live in `reference/`, which is committed
+**Why:** `data/` is regenerated and not committed, but a correction like
+"the salary source's 'Enes Kanter' is player 202683 (now Enes Freedom)" is
+our own work and must survive a fresh clone. `reference/name_aliases.csv`
+fixes names; `reference/salary_additions.csv` can add missing seasons by hand.

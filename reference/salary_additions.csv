@@ -1,0 +1,3 @@
+# Salary rows added by hand, for holes in the downloaded data (see reference/README.md).
+# season is written like 2024-25. where_from is a note for us: the page you checked.
+player_id,season,team,salary_usd,where_from
