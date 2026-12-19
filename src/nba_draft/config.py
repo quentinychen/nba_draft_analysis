@@ -244,3 +244,28 @@ COLLEGE_ALIASES_PATH = REFERENCE_DIR / "college_aliases.csv"
 # Conferences counted as "major" (the power conferences plus the Big East).
 # A 25-point game against the SEC isn't the same as one against the SWAC.
 MAJOR_CONFERENCES = {"ACC", "B10", "B12", "BE", "P12", "SEC"}
+
+
+# ---------------------------------------------------------------------------
+# Step 10: recent college seasons and the prospect board (docs/steps/10-prospect-board.md)
+# ---------------------------------------------------------------------------
+# The toRvik-data copy stops at 2023, so 2024 onward comes straight from
+# barttorvik.com's own CSV export (D56). One file per season, no header row.
+# barttorvik.com isn't reachable from every network: run this on the laptop
+# if the cloud is blocked.
+TORVIK_LIVE_URL = "https://barttorvik.com/getadvstats.php?year={season}&csv=1"
+TORVIK_LIVE_FIRST_SEASON = 2024
+TORVIK_LIVE_LAST_SEASON = 2027      # 2027 = the 2026-27 season, still being played
+TORVIK_LIVE_RAW_DIR = RAW_DIR / "college_live"
+
+# Prospect model (D57): which final-college-season numbers it uses, and how
+# hard it pulls the weights toward zero (ridge penalty; bigger = more cautious).
+PROSPECT_FEATURES = [
+    "class_year", "rec", "inches", "major_conf", "min_pct", "usg", "bpm", "obpm", "dbpm",
+    "ts", "ft_pct", "three_rate", "ast_tov", "stl", "blk", "oreb", "dreb",
+]
+PROSPECT_RIDGE_PENALTY = 25.0
+# Who goes on the board: regulars only (D58).
+BOARD_MIN_MINUTES_PCT = 40.0      # played 40%+ of his team's minutes
+BOARD_MIN_GAMES = 5               # the current season is only a month old in December
+BOARD_SIZE = 40

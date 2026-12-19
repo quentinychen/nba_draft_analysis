@@ -263,8 +263,28 @@ def save_college_tables(conn: sqlite3.Connection, college: pd.DataFrame, matches
                          f"VALUES ({', '.join('?' for _ in mcols)})", _rows(matches, mcols))
 
 
-def build_and_save(conn: sqlite3.Connection, raw: dict[str, dict[int, pd.DataFrame]]) -> pd.DataFrame:
-    college = build_college_table(raw)
+def add_live_seasons(college: pd.DataFrame, live: pd.DataFrame) -> pd.DataFrame:
+    """Add the 2024+ seasons from barttorvik.com (step 10, D56) after the GitHub copy's.
+
+    Where both sources have a season, the GitHub copy wins, so step 8's
+    results never change because of step 10.
+    """
+    if live is None or live.empty:
+        return college
+    live = live[~live["season"].isin(college["season"].unique())]
+    for c in TABLE_COLUMNS:
+        if c not in live:
+            live[c] = np.nan
+    return pd.concat([college, live[TABLE_COLUMNS]], ignore_index=True)
+
+
+def build_and_save(conn: sqlite3.Connection, raw: dict[str, dict[int, pd.DataFrame]],
+                   live: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Rebuild college_player_seasons (GitHub copy + any saved barttorvik.com seasons)."""
+    if live is None:
+        from nba_draft.torvik_live import read_live   # step 10's files, if downloaded
+        live = read_live()
+    college = add_live_seasons(build_college_table(raw), live)
     picks = pd.read_sql(
         "SELECT d.player_id, p.player_name, d.draft_year, d.overall_pick FROM draft_picks d "
         "JOIN players p USING (player_id) WHERE d.organization_type LIKE 'College%'", conn)
