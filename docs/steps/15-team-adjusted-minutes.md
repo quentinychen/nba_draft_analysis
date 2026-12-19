@@ -51,9 +51,51 @@ the adjusted score predicts about as well as the raw one, that's still an
 improvement: it reaches the same accuracy without leaning on the team's
 record.
 
-## Real results (laptop run)
+## Real results (laptop run, 2026-12-19)
 
-_To be filled in after the laptop run._
+**The fit (438 qualified 2010-2020 picks):** early minutes per game =
+26.4 - 14.8 x team win %. From the record alone, a rookie on a .300 team
+gets **3.0 more minutes per game** than one on a .500 team.
+
+| | 2010-15 raw | after pick | 2016-20 raw | after pick |
+|---|---|---|---|---|
+| minutes per game (raw) | +0.56 | +0.43 | +0.59 | +0.47 |
+| **minutes, team-adjusted** | +0.63 | **+0.51** | +0.66 | **+0.57** |
+| early score (raw) | +0.60 | +0.57 | +0.72 | +0.69 |
+| early score, team-adjusted | +0.61 | +0.58 | +0.73 | +0.70 |
+
+**What this means:**
+- **Adjusted minutes are a clearly better signal than raw minutes:** +0.08
+  and +0.10 better after removing the pick, in both halves. Taking the
+  team's record out makes minutes say more about the player.
+- **The whole early score improves only a little (+0.01)**, because
+  minutes are one part of five and the other parts (PIE, true shooting,
+  plus-minus, FT%) already carried most of the signal. It's still the
+  better score and is now the default.
+- **Who it moves:** rookies who played real minutes on great teams go up
+  (Kyle Anderson on the Spurs: 14.4 -> 19.5 adjusted minutes, score 54 ->
+  59; Patrick McCaw, Reggie Jackson, Jordan Bell). Rookies padded by bad
+  teams come down (Nik Stauskas 20.1 -> 16.6 on the 2014-15 Kings;
+  Richaun Holmes, Andrew Nicholson, Anthony Brown).
+
+**Steal watch 2021-2025:** 8 players change zone, all of them near a zone
+line (scores within 3 points of 25 or 70):
+
+| player | pick | before | after |
+|---|---|---|---|
+| Kennedy Chandler | #38, 2022 | 26 in between | 25 struggling |
+| Kris Murray | #23, 2023 | 26 in between | 24 struggling |
+| **Cody Williams** | #10, 2024 | 27 in between | **25 bust warning** |
+| **Pelle Larsson** | #44, 2024 | 69 in between | **70 steal watch** |
+| Bronny James | #55, 2024 | 25 struggling | 26 in between |
+| Collin Murray-Boyles | #9, 2025 | 69 in between | 70 living up to it |
+| Micah Peavy | #40, 2025 | 27 in between | 24 struggling |
+| Javon Small | #48, 2025 | 72 steal watch | 69 in between |
+
+Cody Williams picks up a bust warning (his minutes came on a bad Utah
+team), and Pelle Larsson joins the steal watch (real minutes on a good
+Miami team). A player right on a line can flip with a small change, so
+treat these as "close calls" rather than new verdicts.
 
 ## Files
 - `src/nba_draft/team_adjust.py`: team win %, the fit, adjusted minutes, comparison report
