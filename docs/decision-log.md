@@ -532,3 +532,21 @@ straight line is the simplest fit that can be checked by eye, and it's
 fitted on 2010-2020 only, so the 2021-2025 watch players are scored with
 a rule they didn't help make. When the team files are there, the
 adjusted score is the default; `--raw` keeps step 9's score available.
+
+## Mispricing plan (steps A-E)
+
+### D64. "Beat the slot" = outcome percentile minus the average of picks within 2 slots
+**Why:** it says directly whether the draft got a player wrong, in the
+same percentile units as everything else. Using picks within 2 slots on
+each side (as step 5's bands, D32), leaving the player out, smooths over
+the noise of a single slot without mixing a #5 pick with a #25. It's
+built from all 660 2010-2020 picks, so international picks help set what
+a slot usually produces.
+
+### D65. A step passes only if it works in both halves, on two tests
+**Why:** fit on one half of the drafts and tested on the other, both
+ways, so nothing is graded on players it learned from. "Beyond the pick
++0.10" matches the consistency line used since step 7 (D46). The flag
+test (the top or bottom 10% beat or miss their slot by 10+ points) is
+what a team would actually use. Either one passing in both directions
+counts. Anything else is written up as a "no".

@@ -1,6 +1,6 @@
 # Plan: find where the draft is most likely to be wrong
 
-**Status:** proposal for Quentin's approval (2026-12-19). Nothing in it is built yet.
+**Status:** approved by Quentin 2026-12-19. Steps A-E are done: see [04-mispricing-results.md](04-mispricing-results.md).
 
 ## Why a new goal
 Steps 7-14 asked "can we rank prospects better than NBA teams do?" The
