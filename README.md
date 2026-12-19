@@ -103,6 +103,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/15-team-adjusted-minutes.md](docs/steps/15-team-adjusted-minutes.md): step 15, team-adjusted rookie minutes
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
+- [docs/analysis/03-mispricing-plan.md](docs/analysis/03-mispricing-plan.md): plan to find where the draft is most likely to be wrong (proposal)
 
 ## Data sources
 
