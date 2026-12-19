@@ -1,0 +1,13 @@
+# College players that BartTorvik names differently from the NBA (step 8).
+# One line per player: Torvik's player ID, our player_id, and why.
+# Lines starting with # are notes and are ignored. See reference/README.md.
+torvik_id,player_id,why
+20453,1626202,Torvik: Joseph Young
+21044,203090,Torvik: Moe Harkless
+18726,203906,Torvik: Roy Devyn Marble
+47569,1628389,Torvik: Edrice Adebayo (Bam is a nickname)
+29335,1628411,Torvik: Wesley Iwundu
+51204,1628964,Torvik: Mohamed Bamba
+34388,1629004,Torvik: Sviatoslav Mykhailiuk
+51305,1629651,Torvik: Nicolas Claxton
+46264,1629608,Torvik: Dewan Huell (now Dewan Hernandez)

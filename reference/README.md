@@ -24,3 +24,22 @@ automatically. Each line here says "this spelling is this player".
 or the NBA's own page for the player: the number in the URL), add a line,
 and re-run `python scripts/load_salaries.py`. The salary report's
 "drafted players with no salary rows" list is the place to spot candidates.
+
+## college_aliases.csv
+
+Step 8 matches each college pick to his BartTorvik row by name. When Torvik
+writes the name differently (a full first name, an old surname), this file
+says "this Torvik player is this NBA player".
+
+| torvik_id | player_id | why |
+|---|---|---|
+| 47569 | 1628389 | Torvik: Edrice Adebayo (Bam is a nickname) |
+| 46264 | 1629608 | Torvik: Dewan Huell (now Dewan Hernandez) |
+| ... | | 9 in all |
+
+**To add one:** the college report lists college picks with no match.
+Find the player in Torvik's data (`SELECT * FROM college_player_seasons
+WHERE player LIKE '%Bamba%'`), add a line, and re-run
+`python scripts/load_college.py --offline`. Players who never played a
+college game (Enes Kanter and Ricky Ledo were ruled ineligible) or played
+junior college (Jay Scrubb) can't be matched and stay unmatched.

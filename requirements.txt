@@ -8,3 +8,4 @@ nba_api>=1.12      # Free wrapper around the stats.nba.com website (draft, box s
 pandas>=2.2        # Tables in Python ("DataFrames"): load, clean, join and summarise data
 streamlit>=1.40    # Turns a Python script into a small web app (step 6 of the roadmap)
 pytest>=8.0        # Runs the automated tests in tests/
+pyarrow>=15.0     # Reads ".parquet" files, the format the BartTorvik college data comes in (step 8)

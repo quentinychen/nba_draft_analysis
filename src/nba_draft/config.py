@@ -224,3 +224,23 @@ COMBINE_SANE_RANGES = {
     "lane_agility_time": (9, 15),
     "three_quarter_sprint": (2.8, 4.0),
 }
+
+
+# ---------------------------------------------------------------------------
+# Step 8: college stats from BartTorvik (docs/steps/08-college.md)
+# ---------------------------------------------------------------------------
+# A published copy of Torvik's player-season files, kept on GitHub by the
+# author of the toRvik R package (D49). Plain files on GitHub, so this
+# download works from the cloud too (unlike stats.nba.com).
+# Seasons are named by the year they END: 2015 = the 2014-15 season, the
+# last college season of a 2015 draftee.
+COLLEGE_SOURCE_BASE = "https://raw.githubusercontent.com/andreweatherman/toRvik-data/main/player_season"
+COLLEGE_FILES = ["advanced", "box", "shooting"]   # three files per season, joined on Torvik's player id
+COLLEGE_FIRST_SEASON = 2008
+COLLEGE_LAST_SEASON = 2023                        # the copy stops here (no 2024 files)
+COLLEGE_RAW_DIR = RAW_DIR / "college"
+COLLEGE_ALIASES_PATH = REFERENCE_DIR / "college_aliases.csv"
+
+# Conferences counted as "major" (the power conferences plus the Big East).
+# A 25-point game against the SEC isn't the same as one against the SWAC.
+MAJOR_CONFERENCES = {"ACC", "B10", "B12", "BE", "P12", "SEC"}
