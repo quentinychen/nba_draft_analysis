@@ -55,11 +55,42 @@ cause. It's useful as a warning sign for the steal watch, but it isn't
 known before the draft. Some stars were traded early too:
 Gilgeous-Alexander, Sabonis, Vučević, Middleton, Haliburton.
 
-## Results for team record and coaching changes
+## Results for team record and coaching changes (laptop run, 2026-12-19)
 
-_To be filled in after the laptop run._
+All 527 files downloaded with no failures (17 standings, 510 team-season
+head coaches).
 
-A note on the code: with made-up random team data, team record and
+| | 2010-15 raw | after pick | 2016-20 raw | after pick |
+|---|---|---|---|---|
+| drafting team's win % the season before | -0.16 | +0.03 | -0.06 | +0.11 |
+| his team's win % as a rookie | -0.16 | -0.04 | -0.09 | +0.03 |
+| head-coach changes, first 2 seasons | -0.06 | -0.04 | +0.06 | -0.04 |
+| traded before season 2 | -0.29 | **-0.21** | -0.29 | **-0.23** |
+
+- **Team record doesn't matter once you know the pick.** The raw numbers
+  are negative only because bad teams pick earlier. After removing the
+  pick, it's about 0 in one half and +0.11 in the other, so it isn't
+  consistent.
+- **Coaching changes don't matter either.** Players whose rookie team
+  changed coach twice in two years did as well as anyone (picks 1-30:
+  outcome percentile 71 with 2 changes, 65 with 1, 66 with 0).
+- **Early trades** stay the only consistent number, and they're read as
+  a symptom (see above).
+
+### The big one: bad teams hand rookies minutes
+Early minutes per game against his rookie team's win %, after removing
+the pick: **-0.33 (2010-15) and -0.34 (2016-20)**. That's one of the
+strongest, most stable links in the project. At the same draft slot, a
+rookie on a bad team plays clearly more than one on a good team.
+
+**Why that matters:** minutes per game is one of the five parts of step
+9's early score (the steal watch). So some of a rookie's early score is
+just "his team had minutes to give," not "he earned them." A rookie
+playing big minutes on a winning team is a stronger signal than the same
+minutes on a 20-win team. The natural follow-up is a team-adjusted
+early score: minutes measured against what rookies on similar teams get.
+
+A note on the code: with made-up random team data (before the real run), team record and
 coaching changes come out near 0 (as they should), so any signal in the
 real run comes from the data, not from how it's counted.
 
