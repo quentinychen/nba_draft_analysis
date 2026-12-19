@@ -3,11 +3,14 @@
 Which NBA draft picks give the most production per dollar on their rookie
 deal, and what makes those players good?
 
-Each rookie (draft classes 2010-2020) gets graded on two things, compared
-with what a player taken at that pick usually does:
+Each rookie (draft classes 2010-2020) gets graded against the players
+taken around the same pick (picks within 2 slots, in every draft) on:
 
 1. **Market verdict**: did the league pay them? (second contract or extension, and how big)
-2. **Production**: box score stats, then true shooting %, then advanced metrics.
+2. **Production**: minutes, true shooting % and PIE on the rookie deal.
+3. **Value**: production per 1% of the salary cap the rookie deal cost.
+
+How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/steps/05-grades.md).
 
 ## Roadmap
 
@@ -16,8 +19,8 @@ with what a player taken at that pick usually does:
 | 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
 | 2 | Draft data for 2010-2020, with data-quality checks | ✅ 660 picks loaded, all checks pass ([step 2](docs/steps/02-draft-data.md)) |
 | 3 | Rookie salaries + second contract / extension | ✅ built, 601 of 660 picks have salary data ([step 3](docs/steps/03-salaries.md)) |
-| 4 | Production stats (box score, TS%, advanced) | 🔧 built, waiting for the first real run ([step 4](docs/steps/04-production.md)) |
-| 5 | Per-pick baselines and grades | |
+| 4 | Production stats (box score, TS%, advanced) | ✅ 3,578 player-seasons loaded, 5 of 6 checks pass (the 6th flags 2 real stash picks) ([step 4](docs/steps/04-production.md)) |
+| 5 | Per-pick baselines and grades | ✅ every pick graded on production, market and value; all 5 checks pass ([step 5](docs/steps/05-grades.md)) |
 | 6 | Streamlit app | placeholder page exists |
 
 ## Quick start
@@ -50,7 +53,10 @@ python scripts/load_salaries.py
 # 8. Step 4: production stats from stats.nba.com (2-4 minutes, home computer only)
 python scripts/load_stats.py
 
-# 9. Look at it in a web page
+# 9. Step 5: baselines and grades (a few seconds, no downloads)
+python scripts/grade_rookies.py
+
+# 10. Look at it in a web page
 streamlit run app/streamlit_app.py
 ```
 
@@ -61,9 +67,9 @@ app/        Streamlit web app (step 6; a simple placeholder for now)
 data/       The SQLite database, raw CSV downloads (data/raw/) and reports. Not committed to git.
 docs/       Decision log, schema notes, and a write-up of each step
 reference/  Small hand-made corrections that are committed (e.g. name spellings)
-scripts/    Things you run by hand: the smoke test, the step 2, 3 and 4 loaders, checks
+scripts/    Things you run by hand: the smoke test, the step 2-4 loaders, step 5 grading, checks
 sql/        schema.sql: the database tables
-src/nba_draft/  The project's Python code (config, database, draft, salary and stats loading, data checks)
+src/nba_draft/  The project's Python code (config, database, draft, salary and stats loading, grades, data checks)
 tests/      Automated tests, run with `pytest`
 ```
 
@@ -75,6 +81,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/02-draft-data.md](docs/steps/02-draft-data.md): step 2, loading and checking the draft classes
 - [docs/steps/03-salaries.md](docs/steps/03-salaries.md): step 3, salaries, rookie deals and the market verdict
 - [docs/steps/04-production.md](docs/steps/04-production.md): step 4, production stats and the rookie-deal summary
+- [docs/steps/05-grades.md](docs/steps/05-grades.md): step 5, how every pick is graded, and the first results
 
 ## Data sources
 
