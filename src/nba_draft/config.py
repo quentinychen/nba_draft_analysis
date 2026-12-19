@@ -88,3 +88,29 @@ NEW_DEAL_MIN_CAP_SHARE = 0.05
 #   20% and above -> "max"       (max or near-max)
 VERDICT_CAP_SHARE_TIERS = [(0.05, "minimum"), (0.12, "rotation"), (0.20, "starter")]
 VERDICT_TOP_TIER = "max"
+
+
+# ---------------------------------------------------------------------------
+# Step 4: production stats
+# ---------------------------------------------------------------------------
+# Regular-season stats come from stats.nba.com's "LeagueDashPlayerStats"
+# endpoint: ONE download gives every player's season line, so a season costs
+# 2 downloads (box score + advanced) instead of one per player (D26).
+#
+# 2010-11 is the first season a 2010 pick could play. 2025-26 is the last
+# finished season. It covers every rookie deal (the 2020 class's ends in
+# 2023-24) plus the two seasons after it that the verdict looks at.
+STATS_FIRST_SEASON_START = 2010   # the 2010-11 season
+STATS_LAST_SEASON_START = 2025    # the 2025-26 season
+
+# The two stat tables we download per season (names are nba_api's).
+#   base     = box-score totals: games, minutes, points, rebounds ...
+#   advanced = NBA-calculated rates: usage %, true shooting %, net rating, PIE ...
+STATS_MEASURES = {
+    "base": {"measure_type_detailed_defense": "Base", "per_mode_detailed": "Totals"},
+    # Advanced numbers are rates, so per-game vs totals doesn't change them.
+    "advanced": {"measure_type_detailed_defense": "Advanced", "per_mode_detailed": "PerGame"},
+}
+
+# Where the raw stat downloads are kept, one CSV per season and measure.
+STATS_RAW_DIR = RAW_DIR / "stats"

@@ -7,9 +7,9 @@
 -- Step 1-2 (draft):     players, draft_picks
 -- Step 3 (salaries):    player_salaries, salary_cap, rookie_contracts,
 --                       second_contracts
--- Planned (commented out below, step 4): player_seasons
--- We add the planned tables in the step that first fills them, so the
--- database never has empty tables we haven't designed properly yet.
+-- Step 4 (production):  player_seasons, rookie_production, verdict_fixes
+-- We add tables in the step that first fills them, so the database never
+-- has empty tables we haven't designed properly yet.
 -- See docs/schema.md for the reasoning behind each table.
 -- =====================================================================
 
@@ -85,7 +85,8 @@ CREATE TABLE IF NOT EXISTS rookie_contracts (
 CREATE TABLE IF NOT EXISTS second_contracts (
     player_id             INTEGER PRIMARY KEY REFERENCES players(player_id),
     verdict               TEXT NOT NULL,   -- never_paid, out_of_league, minimum, rotation,
-                                           -- starter, max, or too_early (see docs/steps/03)
+                                           -- starter, max, data_gap, too_early (see docs/steps/03),
+                                           -- or played_pay_unknown (set by step 4, see verdict_fixes)
     rookie_first_season   TEXT,            -- first paid season
     rookie_last_season    TEXT,            -- last season counted as the rookie deal
     rookie_seasons_found  INTEGER,         -- seasons with salary data, 0-4 (gaps = missing data or time out of the league)
@@ -98,16 +99,71 @@ CREATE TABLE IF NOT EXISTS second_contracts (
 );
 
 
--- ---------------------------------------------------------------------
--- PLANNED (step 4): production, one row per player per season.
--- Box score totals first, then true shooting %, then advanced metrics.
--- ---------------------------------------------------------------------
--- CREATE TABLE IF NOT EXISTS player_seasons (
---     player_id  INTEGER NOT NULL REFERENCES players(player_id),
---     season     TEXT    NOT NULL,
---     team_id    INTEGER,
---     gp INTEGER, min REAL, pts INTEGER, reb INTEGER, ast INTEGER,
---     stl INTEGER, blk INTEGER, tov INTEGER, fga INTEGER, fta INTEGER,
---     ts_pct REAL,
---     PRIMARY KEY (player_id, season, team_id)
--- );
+-- =====================================================================
+-- Step 4 tables: production
+-- =====================================================================
+-- player_seasons holds facts from stats.nba.com (regular season only).
+-- rookie_production and verdict_fixes are WORKED OUT by
+-- src/nba_draft/stats.py and rebuilt from scratch on every run.
+
+
+-- One row per drafted player per season he played in. A player traded
+-- mid-season has ONE row with his season totals across all his teams;
+-- team_id / team_abbreviation is the last team he played for that season.
+CREATE TABLE IF NOT EXISTS player_seasons (
+    player_id          INTEGER NOT NULL REFERENCES players(player_id),
+    season             TEXT    NOT NULL,   -- e.g. '2015-16', same format as the salary tables
+    team_id            INTEGER,
+    team_abbreviation  TEXT,
+    age                REAL,
+    -- Box score totals for the season
+    gp INTEGER, min REAL,
+    fgm INTEGER, fga INTEGER, fg3m INTEGER, fg3a INTEGER, ftm INTEGER, fta INTEGER,
+    oreb INTEGER, dreb INTEGER, reb INTEGER, ast INTEGER, stl INTEGER, blk INTEGER,
+    tov INTEGER, pf INTEGER, pts INTEGER,
+    plus_minus INTEGER,                    -- team's points margin while he was on the floor
+    -- Shooting efficiency, worked out by us from the totals above
+    ts_pct  REAL,                          -- true shooting %: PTS / (2 x (FGA + 0.44 x FTA))
+    efg_pct REAL,                          -- effective FG %: (FGM + 0.5 x FG3M) / FGA
+    -- Advanced, calculated by the NBA
+    usg_pct REAL,                          -- share of team plays he used while on the floor
+    ast_pct REAL, reb_pct REAL, oreb_pct REAL, dreb_pct REAL,
+    tov_pct REAL,                          -- turnovers per 100 plays he used
+    off_rating REAL, def_rating REAL,      -- team points scored / allowed per 100 possessions with him on
+    net_rating REAL,                       -- off_rating - def_rating
+    pace REAL, poss INTEGER,
+    pie REAL,                              -- Player Impact Estimate: his share of all game events (0.10 = 10%)
+    nba_ts_pct REAL,                       -- the NBA's own TS%, kept to check ours against
+    PRIMARY KEY (player_id, season)
+);
+
+
+-- Production over the rookie deal: one row per draft pick, every pick
+-- included (zeros for a player who never played), so step 5 can compare
+-- every pick with what that pick slot usually produces.
+CREATE TABLE IF NOT EXISTS rookie_production (
+    player_id        INTEGER PRIMARY KEY REFERENCES players(player_id),
+    window_first     TEXT NOT NULL,        -- first season counted, e.g. '2015-16'
+    window_last      TEXT NOT NULL,        -- last season counted
+    window_source    TEXT NOT NULL,        -- 'salary' (the rookie deal from step 3)
+                                           -- or 'draft' (4 seasons after the draft, when no salary data)
+    seasons_played   INTEGER NOT NULL,     -- seasons in the window with at least 1 game
+    gp INTEGER, min REAL, pts INTEGER, reb INTEGER, ast INTEGER, stl INTEGER, blk INTEGER,
+    tov INTEGER, fga INTEGER, fta INTEGER, fg3m INTEGER, plus_minus INTEGER,
+    mpg REAL,                              -- minutes per game
+    pts_per36 REAL, reb_per36 REAL, ast_per36 REAL,  -- per 36 minutes, to compare bench and starters
+    ts_pct REAL,                           -- true shooting % over the whole window
+    usg_pct REAL, pie REAL, net_rating REAL  -- averages weighted by minutes played
+);
+
+
+-- Step 3 verdicts that step 4's stats settled. The salary source has no
+-- 2024-25 season, so some players were 'data_gap'. Games played tell us
+-- whether they were still in the league. Kept as its own table so every
+-- change to a step 3 verdict is visible and can be undone.
+CREATE TABLE IF NOT EXISTS verdict_fixes (
+    player_id       INTEGER PRIMARY KEY REFERENCES players(player_id),
+    verdict_before  TEXT NOT NULL,         -- always 'data_gap'
+    verdict_after   TEXT NOT NULL,         -- 'out_of_league' or 'played_pay_unknown'
+    evidence        TEXT NOT NULL          -- e.g. '0 games in 2024-25 and 2025-26'
+);

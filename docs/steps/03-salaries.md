@@ -125,9 +125,9 @@ so the numbers below are the real 660 picks.
 
 ## Known limits (worth knowing before step 5)
 - **No 2024-25 season in the source.** This hits the 2019 and 2020 classes:
-  55 players are `data_gap` rather than guessed. Step 4's game logs can
-  settle most of them (a player who appeared in 2024-25 games was paid), or
-  rows can be added by hand to `reference/salary_additions.csv`.
+  55 players are `data_gap` rather than guessed. Step 4 settles them with
+  games played (see [step 4](04-production.md#settling-the-data-gaps-d29)),
+  or rows can be added by hand to `reference/salary_additions.csv`.
 - **First-year pay, not total contract value.** The source has pay per
   season, not contract terms, so "how much" means the first season of the
   next deal as a share of the cap. For comparing players that's the fairer

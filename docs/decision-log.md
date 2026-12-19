@@ -188,3 +188,64 @@ no leftover rows from an older rule.
 "the salary source's 'Enes Kanter' is player 202683 (now Enes Freedom)" is
 our own work and must survive a fresh clone. `reference/name_aliases.csv`
 fixes names; `reference/salary_additions.csv` can add missing seasons by hand.
+
+---
+
+## 2026-12-19 · Step 4: production stats
+
+### D26. One league-wide download per season, not one per player
+**Options:** ask stats.nba.com for each player's career (`PlayerCareerStats`,
+about 600 downloads); or ask for every player's line for a whole season
+(`LeagueDashPlayerStats`, 1 download per season per table).
+**Why league-wide:** 16 seasons x 2 tables = 32 downloads instead of ~600,
+so a run takes minutes and is far less likely to get us blocked. It also
+saves the whole league's numbers in `data/raw/stats/`, which step 5 can use
+for league averages. **Trade-off:** a player traded mid-season gets one
+combined line, not one per team (D31).
+
+### D27. Regular season only
+**Why:** every player has a regular season, but only players on good teams
+get playoff games. Counting playoffs would reward a rookie for his
+teammates. Regular-season numbers compare everyone on the same footing.
+
+### D28. "Production on the rookie deal" uses the same seasons as the salary
+**Why:** the question is production *per dollar*, so the stats and the pay
+must cover the same seasons. `rookie_production` uses step 3's rookie deal
+(`rookie_first_season` to `rookie_last_season`). A pick with no NBA salary
+at all gets the 4 seasons after his draft instead. **Every pick gets a
+row**, with zeros if he never played: a bust's zeros are part of what that
+pick slot usually produces, and leaving them out would make late picks
+look better than they are.
+
+### D29. Settle 'data_gap' verdicts with games played, and say what we did
+**Why:** the salary source has no 2024-25 season (D23). If a player played
+NBA games in either of the 2 seasons after his rookie deal, he was in the
+league and was paid, but we still don't know how much, so he becomes
+`played_pay_unknown` rather than a guessed tier. If he played in neither
+(and we have stats for both), he becomes `out_of_league`. Every change is
+written to its own table, `verdict_fixes`, with the evidence, so it can be
+checked or undone; and it's re-applied automatically when step 3 is re-run.
+Adding his real pay to `reference/salary_additions.csv` replaces
+`played_pay_unknown` with a proper tier.
+
+### D30. Advanced metrics: the NBA's own, not BPM or Win Shares
+**Options:** Box Plus/Minus (BPM) and Win Shares from Basketball-Reference;
+the NBA's own advanced stats (PIE, usage %, net rating ...).
+**Why the NBA's:** BPM and Win Shares are Basketball-Reference's numbers,
+and we ruled out scraping that site (D18). The NBA's advanced table comes
+in the same download as everything else, with the same player IDs. **PIE**
+(Player Impact Estimate: a player's share of all the good and bad things
+that happen in his games) is our single "how good overall" number for now.
+BPM's formula is public, so step 5 can compute it from our own box scores
+if we decide we want it.
+
+### D31. True shooting % is worked out by us; rates over several seasons are weighted by minutes
+**Why work out TS% ourselves:** over a 4-season window we need TS% from the
+*summed* points and attempts; averaging four season percentages would treat
+a 10-shot season like a 1,000-shot one. The formula is
+PTS / (2 x (FGA + 0.44 x FTA)). We keep the NBA's own TS% beside ours, and
+a data check confirms the two agree. **Why weight by minutes:** usage, PIE
+and net rating can't be summed, so the window average weights each season
+by minutes played, so a hot two-week cameo can't dominate.
+**Traded players:** the NBA's season line combines all his teams; the team
+shown is the last one he played for.

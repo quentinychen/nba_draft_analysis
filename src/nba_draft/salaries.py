@@ -452,4 +452,9 @@ def build_salary_tables(conn: sqlite3.Connection, frames: dict[str, pd.DataFrame
     cap = tidy_cap(frames["salary_cap"])
     rookie, verdicts = derive_contracts(salaries, picks, cap, last_season_end, covered)
     save_salary_tables(conn, salaries, cap, rookie, verdicts)
+    # Step 4 settles some 'data_gap' verdicts using games played. We just
+    # rebuilt second_contracts from scratch, so apply those fixes again
+    # (does nothing if step 4 hasn't been run yet).
+    from nba_draft.stats import apply_verdict_fixes
+    apply_verdict_fixes(conn, undo_previous=False)
     return {"salaries": salaries, "cap": cap, "rookie": rookie, "verdicts": verdicts}
