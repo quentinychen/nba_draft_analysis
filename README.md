@@ -30,6 +30,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 12 | Exact age at the draft vs college class | 🔧 built; rough-age test says younger is priced in, exact age a slightly better input than class; needs laptop run ([step 12](docs/steps/12-age-at-draft.md)) |
 | 13 | Team context: drafting team's record, coaching changes, early trades | ✅ team record and coaching changes don't matter beyond the pick; bad teams give rookies more minutes (-0.33), which inflates early scores; early trades are a symptom ([step 13](docs/steps/13-team-context.md)) |
 | 14 | Injuries and games missed in college | ✅ missing college games doesn't predict busts; injured picks who slid were often bargains ([step 14](docs/steps/14-games-missed.md)) |
+| 15 | Steal watch with rookie minutes adjusted for team quality | 🔧 built; needs laptop run ([step 15](docs/steps/15-team-adjusted-minutes.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
@@ -99,6 +100,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/12-age-at-draft.md](docs/steps/12-age-at-draft.md): step 12, age at the draft
 - [docs/steps/13-team-context.md](docs/steps/13-team-context.md): step 13, team context
 - [docs/steps/14-games-missed.md](docs/steps/14-games-missed.md): step 14, games missed in college
+- [docs/steps/15-team-adjusted-minutes.md](docs/steps/15-team-adjusted-minutes.md): step 15, team-adjusted rookie minutes
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 

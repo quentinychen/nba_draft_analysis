@@ -521,3 +521,14 @@ before the draft. It can't separate injury from suspension or eligibility,
 so the step is named and read as availability. A team's schedule length
 is taken as its most-used player's games because Torvik has no schedule
 table.
+
+## Step 15: team-adjusted rookie minutes
+
+### D63. Rookie minutes are adjusted by a straight-line fit on team win %
+**Why:** step 13 showed record alone moves rookie minutes a lot, and
+minutes are a fifth of the early score. Taking out the part of his minutes
+that his team's record predicts keeps the score about the player. A
+straight line is the simplest fit that can be checked by eye, and it's
+fitted on 2010-2020 only, so the 2021-2025 watch players are scored with
+a rule they didn't help make. When the team files are there, the
+adjusted score is the default; `--raw` keeps step 9's score available.

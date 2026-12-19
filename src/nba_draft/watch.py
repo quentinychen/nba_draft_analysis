@@ -177,7 +177,9 @@ def score_band(score: float) -> str | None:
 
 
 def build_watch_list(history: pd.DataFrame, picks: pd.DataFrame, seasons: pd.DataFrame,
-                     last_season_start: int) -> pd.DataFrame:
+                     last_season_start: int, parts=EARLY_SCORE_PARTS,
+                     standings: pd.DataFrame | None = None, team_adj: dict | None = None
+                     ) -> pd.DataFrame:
     """Every 2021-2025 pick with his early numbers, score, zone, comps and history's odds.
 
     `seasons` is player_seasons-shaped (every NBA player). Only completed
@@ -190,7 +192,11 @@ def build_watch_list(history: pd.DataFrame, picks: pd.DataFrame, seasons: pd.Dat
     cur["seasons_counted"] = cur["player_id"].map(
         seasons[seasons["player_id"].isin(picks["player_id"])].groupby("player_id").size()
         .clip(upper=2)).fillna(0).astype(int)
-    cur = score_against_history(history, cur)
+    if team_adj is not None:   # step 15: minutes adjusted for team quality (D63)
+        from nba_draft.team_adjust import add_adjusted_minutes, early_team_win
+        cur = cur.merge(early_team_win(seasons, standings), on="player_id", how="left")
+        cur = add_adjusted_minutes(cur, team_adj)
+    cur = score_against_history(history, cur, parts)
     cur["zone"] = [zone(s, p) for s, p in zip(cur["early_score"], cur["overall_pick"])]
 
     rates = history_rates(history).set_index(["picks", "band"])
@@ -200,11 +206,11 @@ def build_watch_list(history: pd.DataFrame, picks: pd.DataFrame, seasons: pd.Dat
         if pd.isna(row["early_score"]):
             comps.append(""); bust_like.append(""); star.append(np.nan); starter.append(np.nan)
             continue
-        c = closest_comps(history, row)
+        c = closest_comps(history, row, parts)
         comps.append(", ".join(f"{r.player_name} (#{r.overall_pick} {r.draft_year})"
                                for r in c.itertuples()))
         # The nearest bust benchmark, by the same distance as the comps.
-        near = closest_comps(history, row, n=1, among=is_bench)
+        near = closest_comps(history, row, parts, n=1, among=is_bench)
         bust_like.append(f"{near.iloc[0]['player_name']} ({near.iloc[0]['distance']:.2f})"
                          if len(near) else "")
         key = (pick_range_label(row["overall_pick"]), score_band(row["early_score"]))
