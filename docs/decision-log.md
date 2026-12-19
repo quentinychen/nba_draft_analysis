@@ -249,3 +249,75 @@ and net rating can't be summed, so the window average weights each season
 by minutes played, so a hot two-week cameo can't dominate.
 **Traded players:** the NBA's season line combines all his teams; the team
 shown is the last one he played for.
+
+---
+
+## 2026-12-19 · Step 5: per-pick baselines and grades
+
+### D32. Compare each player with a band of 5 pick slots, across all 11 drafts
+**Options:** compare with players at the exact same pick (11 players, one
+per draft); with fixed pick ranges (1-5, 6-10 ...); or with a sliding band
+centred on his pick.
+**Why a sliding band:** 11 players is too few: one Jokić at #41 would make
+every #41 look bad. Fixed ranges have cliffs: #5 and #6 would be judged
+against very different groups though they're one slot apart. A band of 5
+slots (#12 → picks 10-14) gives about 55 players and moves smoothly with
+the pick. At the edges it slides inward rather than shrinking (#1 → 1-5).
+The player himself is left out of his own group.
+
+### D33. Production score = minutes per season 40%, PIE 40%, TS% 20%
+**Why these three:** they follow the project's order (box score, true
+shooting, advanced). Minutes say whether his coaches trusted him to play,
+and a pick who never plays gives his team nothing. PIE is the NBA's
+all-in-one number and is built from the box score (points, rebounds,
+assists, steals, blocks, misses, turnovers), so counting points or
+rebounds again would double-count them. TS% is the shooting-efficiency
+check, weighted less because step 4 showed it barely moves from pick 1 to
+pick 60. **Minutes per season, not total:** second-round deals are often
+2-3 seasons and first-round deals 4, so a total would mark second-rounders
+down just for a shorter contract (Jokić's rookie deal was 3 seasons).
+**How they're combined:** each part becomes "share of all 660 picks with a
+lower value" (0 to 1), then the weights are applied. The result is a 0-100
+score that means the same thing at pick 1 and pick 60.
+
+### D34. PIE and TS% only count with 500+ rookie-deal minutes
+**Why:** a rate from 40 minutes is mostly luck. 500 is the cutoff step 4
+already used. Below it, a player gets 0 for PIE and TS%: on the rookie deal
+he didn't produce, whatever the reason.
+
+### D35. Grades are percentiles against the band; ties count half
+**Why percentiles:** "better than 80% of players taken around #12" is easy
+to explain and puts production, market and value on the same 0-100 scale.
+**Ties count half** so that two players who never played don't count as
+beating each other. **Letters:** A = top 20%, B, C, D, F = bottom 20%.
+**Market:** step 3's verdicts become a ladder: out of the league / never
+paid (0) < minimum (1) < rotation (2) < starter (3) < max (4). The 8
+players whose next deal we can't judge (`played_pay_unknown`, `too_early`)
+get no market grade rather than a guess. **Trade-off:** a #1 pick who gets
+a max ties with most of his band, so he lands around the 70th percentile
+(B). At the top of the draft the best you can do on the market is meet
+expectations; the production grade is where a top pick can stand out.
+
+### D36. Production per dollar = "impact minutes" per 1% of the cap
+**Why:** the main question is production per dollar, which needs one
+production number that can be divided by cost. Impact minutes =
+minutes x PIE / 0.10: a league-average player (PIE .10) earns 1 per minute,
+a PIE .15 player 1.5. Under 500 minutes it's 0 (D34); negative PIE counts
+as 0. **Cost in cap share, not dollars:** the cap went from $58M to $140M
+over these years, so a 2012 dollar and a 2023 dollar aren't the same.
+Cost = rookie pay as a % of the cap, added up over the same seasons as the
+production (D28). **Cost floor of 1% of the cap per season** (about a
+minimum salary): two-way and 10-day contracts pay so little that a few
+hundred minutes on one (Kadeem Allen, 0.16% of the cap) came out as the
+best bargain in the league. Never-paid players have no cost, so no value
+grade.
+
+### D37. Flag when the market and production disagree by 40+ points
+**Why:** these are the interesting cases for "what makes players good":
+either the market saw something our numbers miss, or the market got it
+wrong. A gap of 40 percentile points is two letter grades. **Extra rules,
+added after the first real run:** "paid less than he produced" needs a
+production score of 50+, because otherwise a #60 who played 150 minutes a
+season was flagged just for beating a band of players who never played;
+"paid more than he produced" needs at least a rotation deal, since a
+minimum contract is never really overpaying anyone.

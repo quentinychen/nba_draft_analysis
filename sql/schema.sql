@@ -8,6 +8,7 @@
 -- Step 3 (salaries):    player_salaries, salary_cap, rookie_contracts,
 --                       second_contracts
 -- Step 4 (production):  player_seasons, rookie_production, verdict_fixes
+-- Step 5 (grades):      pick_baselines, rookie_grades
 -- We add tables in the step that first fills them, so the database never
 -- has empty tables we haven't designed properly yet.
 -- See docs/schema.md for the reasoning behind each table.
@@ -166,4 +167,60 @@ CREATE TABLE IF NOT EXISTS verdict_fixes (
     verdict_before  TEXT NOT NULL,         -- always 'data_gap'
     verdict_after   TEXT NOT NULL,         -- 'out_of_league' or 'played_pay_unknown'
     evidence        TEXT NOT NULL          -- e.g. '0 games in 2024-25 and 2025-26'
+);
+
+
+-- =====================================================================
+-- Step 5 (grades): pick_baselines, rookie_grades
+-- Both are worked out from the step 3 and 4 tables, and rebuilt from
+-- scratch each run by scripts/grade_rookies.py. See docs/steps/05-grades.md.
+-- =====================================================================
+
+-- What a pick slot usually produces: one row per pick number (1-60), using
+-- every player drafted in the comparison band around it (e.g. #12 -> 10-14)
+-- across all drafts.
+CREATE TABLE IF NOT EXISTS pick_baselines (
+    overall_pick          INTEGER PRIMARY KEY,
+    band_first            INTEGER NOT NULL,  -- comparison band, e.g. 10
+    band_last             INTEGER NOT NULL,  -- e.g. 14
+    players               INTEGER NOT NULL,  -- players in the band
+    pct_qualified         REAL,     -- share with 500+ rookie-deal minutes
+    median_min_per_season REAL,     -- minutes per rookie-deal season
+    median_pie            REAL,     -- among players with 500+ minutes
+    median_ts_pct         REAL,     -- among players with 500+ minutes
+    median_production     REAL,     -- production score, 0-100
+    pct_second_deal       REAL,     -- share whose next deal was rotation, starter or max
+    pct_out               REAL,     -- share out of the league or never paid
+    median_rookie_cap_pct REAL,     -- rookie-deal pay, in % of the cap, added up over the seasons
+    median_value_per_cap  REAL      -- impact minutes per 1% of cap
+);
+
+-- Every pick, graded against the players drafted around him.
+-- *_pct columns: % of his comparison group he did better than (ties count
+-- half), 0-100. *_grade: A (80+), B (60+), C (40+), D (20+), F.
+CREATE TABLE IF NOT EXISTS rookie_grades (
+    player_id           INTEGER PRIMARY KEY REFERENCES players(player_id),
+    draft_year          INTEGER NOT NULL,
+    overall_pick        INTEGER NOT NULL,
+    band_first          INTEGER NOT NULL,
+    band_last           INTEGER NOT NULL,
+    seasons_in_deal     INTEGER NOT NULL, -- seasons counted (step 4's window)
+    min_per_season      REAL,             -- rookie-deal minutes / seasons_in_deal
+    pie_used            REAL,             -- PIE if 500+ minutes, else blank
+    ts_used             REAL,             -- TS% if 500+ minutes, else blank
+    production_score    REAL,             -- 0-100, comparable across ALL picks
+    production_pct      REAL,             -- vs his comparison group
+    production_grade    TEXT,
+    market_verdict      TEXT,             -- step 3's verdict (after step 4's fixes)
+    market_rung         INTEGER,          -- 0 out/never paid ... 4 max; blank if unknown
+    market_pct          REAL,
+    market_grade        TEXT,             -- blank for played_pay_unknown / too_early / data_gap
+    impact_minutes      REAL,             -- minutes x PIE / 0.10 (0 under 500 minutes)
+    rookie_cap_pct      REAL,             -- rookie pay, % of cap added up over the deal; blank if never paid
+    cost_cap_pct        REAL,             -- rookie_cap_pct, but at least 1% per season (about a minimum salary)
+    value_per_cap       REAL,             -- impact_minutes / cost_cap_pct: production per 1% of cap
+    value_pct           REAL,
+    value_grade         TEXT,
+    market_vs_production TEXT             -- 'paid_less_than_produced', 'paid_more_than_produced',
+                                          -- 'agrees', or blank if no market grade
 );

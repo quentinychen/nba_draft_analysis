@@ -114,3 +114,54 @@ STATS_MEASURES = {
 
 # Where the raw stat downloads are kept, one CSV per season and measure.
 STATS_RAW_DIR = RAW_DIR / "stats"
+
+
+# ---------------------------------------------------------------------------
+# Step 5: per-pick baselines and grades (see docs/steps/05-grades.md)
+# ---------------------------------------------------------------------------
+# Who a player is compared with: everyone drafted in a band of this many pick
+# slots centred on his own, across all 11 drafts (D32). 5 slots x 11 drafts =
+# about 55 players. At the edges the band slides inward instead of shrinking:
+# pick 1 is compared with picks 1-5, pick 60 with picks 56-60.
+COMPARISON_SLOTS = 5
+
+# Rate stats (PIE, TS%) only count once a player has this many minutes on his
+# rookie deal; below it, a hot or cold couple of weeks says nothing (D34).
+MIN_MINUTES_FOR_RATES = 500
+
+# How the production score is built from three parts (D33). Each part is
+# first turned into a 0-1 percentile, then they're blended with these weights.
+#   minutes per season -> did he play? (coaches only play guys who help)
+#   PIE                -> how good was he when he played?
+#   TS%                -> how efficiently did he score?
+PRODUCTION_WEIGHTS = {"min_per_season": 0.4, "pie": 0.4, "ts_pct": 0.2}
+
+# The market verdict as a ladder, worst (0) to best (4) (D35). Verdicts not
+# listed here ('played_pay_unknown', 'too_early', 'data_gap') get no market grade.
+MARKET_LADDER = {"out_of_league": 0, "never_paid": 0, "minimum": 1,
+                 "rotation": 2, "starter": 3, "max": 4}
+
+# PIE of a league-average player. "Impact minutes" (D36) = minutes x PIE / this,
+# so an average player earns 1 per minute, a PIE .15 player 1.5.
+AVERAGE_PIE = 0.10
+
+# For production per dollar, nobody counts as costing less than this share of
+# the cap (in %) per season of his deal: about a minimum salary. Two-way and
+# 10-day contracts pay so little that a few hundred minutes on one would
+# otherwise look like the best bargain in the league (D36).
+MIN_COST_CAP_PCT_PER_SEASON = 1.0
+
+# Letter grades from "beat X% of his comparison group" (0-100).
+GRADE_CUTOFFS = [(80, "A"), (60, "B"), (40, "C"), (20, "D")]   # below 20 -> "F"
+
+# How far apart (in percentile points) the production and market grades must
+# be before we flag the market as having paid him more or less than he produced.
+MARKET_GAP_FLAG = 40
+# ...and only when the flag means something on its own terms (D37):
+#   "paid less than he produced" needs a production score of at least this
+#   (out of 100), so a pick-60 who played 150 minutes a season isn't called
+#   a market miss just because most pick-60s never play;
+#   "paid more than he produced" needs at least a rotation-level deal, since
+#   a minimum contract is never really overpaying anyone.
+FLAG_MIN_PRODUCTION_SCORE = 50
+FLAG_MIN_MARKET_RUNG = 2

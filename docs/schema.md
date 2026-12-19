@@ -12,10 +12,12 @@ players (player_id) ──┬── draft_picks        one row per pick         
                       ├── second_contracts   the "market verdict"       [step 3, live]
                       ├── player_seasons     stats per season           [step 4, live]
                       ├── rookie_production  stats over the rookie deal [step 4, live]
-                      └── verdict_fixes      data_gap verdicts settled  [step 4, live]
+                      ├── verdict_fixes      data_gap verdicts settled  [step 4, live]
+                      └── rookie_grades      every pick graded          [step 5, live]
 ```
 
 salary_cap (season)                                            [step 3, live]
+pick_baselines (overall_pick)  what each pick slot usually gives [step 5, live]
 
 Every table links back to `players` through `player_id` (the NBA's own ID).
 That shared column is what lets us JOIN a pick to its salary and its stats.
@@ -110,6 +112,40 @@ One row per draft pick, every pick included.
 | verdict_after | `out_of_league` or `played_pay_unknown` |
 | evidence | e.g. "0 games in 2024-25 and 2025-26" |
 
+### pick_baselines (step 5, worked out)
+One row per pick number, 1-60. Medians are over every player in the band
+(e.g. #12 → picks 10-14, all drafts). See [step 5](steps/05-grades.md).
+| column | meaning |
+|---|---|
+| overall_pick | Primary key |
+| band_first, band_last | The pick slots in the band |
+| players | Players in the band (about 55) |
+| pct_qualified | % with 500+ rookie-deal minutes |
+| median_min_per_season, median_pie, median_ts_pct | Typical production (PIE and TS% among 500+ minute players) |
+| median_production | Typical production score, 0-100 |
+| pct_second_deal | % whose next deal was rotation, starter or max |
+| pct_out | % out of the league or never paid |
+| median_rookie_cap_pct | Typical rookie-deal cost, % of cap added up over the seasons |
+| median_value_per_cap | Typical impact minutes per 1% of cap |
+
+### rookie_grades (step 5, worked out)
+One row per draft pick. `*_pct` = % of his band he did better than (ties
+count half); `*_grade` = A (80+), B (60+), C (40+), D (20+), F.
+| column | meaning |
+|---|---|
+| player_id | Primary key |
+| draft_year, overall_pick, band_first, band_last | The pick and who he's compared with |
+| seasons_in_deal, min_per_season | Rookie-deal seasons and minutes per season |
+| pie_used, ts_used | PIE and TS% if 500+ minutes, else blank |
+| production_score | 0-100, same scale for every pick |
+| production_pct, production_grade | Production vs his band |
+| market_verdict, market_rung | Step 3's verdict and its ladder rung (0 out ... 4 max) |
+| market_pct, market_grade | Market vs his band (blank if pay unknown) |
+| impact_minutes | Minutes x PIE / 0.10 |
+| rookie_cap_pct, cost_cap_pct | Rookie pay as % of cap (added up); the same with a 1%-a-season floor |
+| value_per_cap, value_pct, value_grade | Impact minutes per 1% of cap, and vs his band |
+| market_vs_production | `agrees`, `paid_less_than_produced`, `paid_more_than_produced`, or blank |
+
 ## Example query
 Every 2015 first-rounder with his verdict:
 ```sql
@@ -132,7 +168,19 @@ WHERE d.draft_year = 2015 AND d.round_number = 1
 ORDER BY d.overall_pick;
 ```
 
+Best production per dollar among 2018 picks, with grades:
+```sql
+SELECT g.overall_pick, p.player_name, g.production_grade, g.market_grade,
+       g.value_per_cap, g.value_grade
+FROM rookie_grades g
+JOIN players p USING (player_id)
+WHERE g.draft_year = 2018
+ORDER BY g.value_per_cap DESC
+LIMIT 10;
+```
+
 ## Glossary
+- **Percentile:** "better than X% of the group". 80 = better than 80%.
 - **Primary key:** the column(s) that uniquely identify a row. No two rows can share it.
 - **Foreign key / REFERENCES:** a column that must match a row in another table.
 - **JOIN:** combining rows from two tables where a shared column matches.
