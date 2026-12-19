@@ -321,3 +321,43 @@ production score of 50+, because otherwise a #60 who played 150 minutes a
 season was flagged just for beating a band of players who never played;
 "paid more than he produced" needs at least a rotation deal, since a
 minimum contract is never really overpaying anyone.
+
+## Analysis 1: early signals of steals and busts
+
+### D38. "Early" = the first 2 NBA seasons he actually played
+**Why:** the question is "what could you see early?", and two seasons is
+enough minutes for rates to settle for most players while leaving seasons
+3-6 to judge. Counting from his first NBA season (not from the draft)
+means stashed picks like Jokić are judged on NBA basketball, not the
+empty years before. Players need 500+ early minutes (D34) to get early
+numbers.
+
+### D39. "Later" = seasons 3-6 after the draft
+**Why:** every 2010-2020 class has all four seasons in the data
+(2020 -> 2022-23 to 2025-26), so every class is judged over the same
+stretch. Three outcomes: minutes (the coaches' verdict), impact minutes
+(production, D36) and the next contract as % of the cap (the market).
+Minutes are included because PIE misses defense (step 5).
+
+### D40. Spearman correlations, "pick-adjusted" by partial correlation; an equal-weight score
+**Why Spearman (ranks):** one Jokić shouldn't drive the result.
+**Why pick-adjusted:** a raw correlation partly re-discovers that high
+picks get more chances. Removing a straight-line effect of pick rank from
+both sides and correlating the leftovers answers "among players taken at
+the same pick". **Why an equal-weight score of 5 parts, not a fitted
+model:** with ~440 players and ~20 late-pick stars, a fitted model would
+learn the noise. The five parts (minutes per game, PIE, TS%, plus-minus
+per 100, FT%) were chosen because each held up in both halves of the
+drafts (2010-15 and 2016-20). Trade-off: picking the parts after looking
+at the data is itself a little bit of fitting, which the split-half check
+only partly guards against.
+
+### D41. Outcome labels: star = top 10% later impact; starter = 5,400+ later minutes; washed out = under 1,000
+**Why:** easy to explain in a table. 5,400 minutes over 4 seasons is
+about 1,350 a season: a real rotation player. Top 10% of 660 picks is
+66 players: the best players these 11 drafts produced.
+
+### D42. Role players = 5,400+ later minutes with later PIE under .095
+**Why:** this finds the players coaches trusted although the box score
+rates them average or below (Barnes, KCP, Bradley, Smart, Anunoby), so we
+can ask what they looked like early, separately from stars.

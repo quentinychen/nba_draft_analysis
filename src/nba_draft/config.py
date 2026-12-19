@@ -165,3 +165,37 @@ MARKET_GAP_FLAG = 40
 #   a minimum contract is never really overpaying anyone.
 FLAG_MIN_PRODUCTION_SCORE = 50
 FLAG_MIN_MARKET_RUNG = 2
+
+
+# ---------------------------------------------------------------------------
+# Analysis 1: early signals of steals and busts (docs/analysis/01-early-signals.md)
+# ---------------------------------------------------------------------------
+# "Early" = the first this-many NBA seasons a player actually played in
+# (so a stashed pick like Jokić is judged on his first two NBA seasons, not
+# two seasons he spent in Serbia) (D38).
+EARLY_SEASONS = 2
+
+# A player needs this many minutes across those early seasons before his
+# early rates mean anything. Same 500 as the step 5 rule (D34).
+EARLY_MIN_MINUTES = 500
+
+# "Later" = seasons 3 to 6 after the draft (year 1 = the season right after
+# the draft). Every class 2010-2020 has all four of these seasons in the
+# data, and they never overlap the early seasons for a player who played
+# straight away (D39).
+LATER_FIRST_YEAR = 3
+LATER_LAST_YEAR = 6
+
+# The early signal score (0-100): the average percentile of these five
+# early numbers. Equal weights on purpose, nothing fitted, so it can't be
+# tuned to the answers (D40).
+EARLY_SCORE_PARTS = ["mpg", "pie", "ts_pct", "plus_minus_100", "ft_pct"]
+
+# Outcome labels used in the summary tables (D41):
+#   star    = later impact minutes in the top 10% of all 660 picks
+#   starter = 5,400+ later minutes (about 1,350 a season for 4 seasons:
+#             a real rotation player / starter)
+#   washed out = under 1,000 later minutes in those 4 seasons
+STAR_PERCENTILE = 0.90
+STARTER_LATER_MINUTES = 5400
+WASHED_OUT_LATER_MINUTES = 1000

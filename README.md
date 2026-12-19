@@ -22,6 +22,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 4 | Production stats (box score, TS%, advanced) | ✅ 3,578 player-seasons loaded, 5 of 6 checks pass (the 6th flags 2 real stash picks) ([step 4](docs/steps/04-production.md)) |
 | 5 | Per-pick baselines and grades | ✅ every pick graded on production, market and value; all 5 checks pass ([step 5](docs/steps/05-grades.md)) |
 | 6 | Streamlit app | placeholder page exists |
+| A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
 
@@ -82,6 +83,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/03-salaries.md](docs/steps/03-salaries.md): step 3, salaries, rookie deals and the market verdict
 - [docs/steps/04-production.md](docs/steps/04-production.md): step 4, production stats and the rookie-deal summary
 - [docs/steps/05-grades.md](docs/steps/05-grades.md): step 5, how every pick is graded, and the first results
+- [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 
 ## Data sources
 
