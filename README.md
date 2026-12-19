@@ -16,7 +16,7 @@ with what a player taken at that pick usually does:
 | 1 | Repo setup: Python, nba_api, SQLite schema, smoke test | ✅ done |
 | 2 | Draft data for 2010-2020, with data-quality checks | ✅ 660 picks loaded, all checks pass ([step 2](docs/steps/02-draft-data.md)) |
 | 3 | Rookie salaries + second contract / extension | ✅ built, 601 of 660 picks have salary data ([step 3](docs/steps/03-salaries.md)) |
-| 4 | Production stats (box score, TS%, advanced) | |
+| 4 | Production stats (box score, TS%, advanced) | 🔧 built, waiting for the first real run ([step 4](docs/steps/04-production.md)) |
 | 5 | Per-pick baselines and grades | |
 | 6 | Streamlit app | placeholder page exists |
 
@@ -47,7 +47,10 @@ python scripts/check_draft_data.py
 # 7. Step 3: salaries and the market verdict (a few seconds, works anywhere)
 python scripts/load_salaries.py
 
-# 8. Look at it in a web page
+# 8. Step 4: production stats from stats.nba.com (2-4 minutes, home computer only)
+python scripts/load_stats.py
+
+# 9. Look at it in a web page
 streamlit run app/streamlit_app.py
 ```
 
@@ -58,9 +61,9 @@ app/        Streamlit web app (step 6; a simple placeholder for now)
 data/       The SQLite database, raw CSV downloads (data/raw/) and reports. Not committed to git.
 docs/       Decision log, schema notes, and a write-up of each step
 reference/  Small hand-made corrections that are committed (e.g. name spellings)
-scripts/    Things you run by hand: the smoke test, the step 2 and step 3 loaders, checks
+scripts/    Things you run by hand: the smoke test, the step 2, 3 and 4 loaders, checks
 sql/        schema.sql: the database tables
-src/nba_draft/  The project's Python code (config, database, draft and salary loading, data checks)
+src/nba_draft/  The project's Python code (config, database, draft, salary and stats loading, data checks)
 tests/      Automated tests, run with `pytest`
 ```
 
@@ -71,6 +74,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/01-setup.md](docs/steps/01-setup.md): plain-language walkthrough of step 1
 - [docs/steps/02-draft-data.md](docs/steps/02-draft-data.md): step 2, loading and checking the draft classes
 - [docs/steps/03-salaries.md](docs/steps/03-salaries.md): step 3, salaries, rookie deals and the market verdict
+- [docs/steps/04-production.md](docs/steps/04-production.md): step 4, production stats and the rookie-deal summary
 
 ## Data sources
 
