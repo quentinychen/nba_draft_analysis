@@ -490,3 +490,13 @@ the only position measure every player has, so the groups are guards (6-5
 and under), wings (6-6 to 6-8) and bigs (6-9 and up), about 175 players
 each. Testing 21 combinations makes luck more likely, so a hint that
 passes also needs a basketball reason before we lean on it.
+
+## Step 12: age at the draft
+
+### D60. Age at the draft is measured to June 25 of the draft year
+**Why:** NBA drafts are held in the last week of June, and nba_api's draft
+history has no date. One fixed day is within about a week of the real
+draft, which is nothing next to the 1-4 year age gaps we compare. The
+2020 draft was held in November (COVID), so 2020 ages are about five
+months too young; all 2020 picks are shifted alike, so rankings within
+the class don't change.
