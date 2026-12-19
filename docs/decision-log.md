@@ -400,3 +400,8 @@ results need to be well above 0.30 to mean anything on their own.
 attendee (listed positions are inconsistent, e.g. 'SF-SG'). Wingspan or
 agility can matter for one group and not another, and the defensive-wing
 question is about wings.
+
+### D48. Standing-reach sanity range starts at 85 inches, not 90
+**Why:** the first real run flagged Shane Larkin, Kay Felder and Tyler
+Ulis (88.5-89.5). All three are 5'9"-5'11" guards, so the numbers are real
+and the range was wrong.

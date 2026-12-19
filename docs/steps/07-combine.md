@@ -86,7 +86,53 @@ The report is printed and saved to `data\combine_report.txt`.
 5. **By size group** (guards under 6'4", wings 6'4"-6'8", bigs 6'8"+):
    whether, say, wingspan matters for wings but not guards.
 
-## Results
-Not run on real data yet. Once Quentin runs it, the results and what they
-mean go here, and the consistent measurements get combined with analysis
-1's early production numbers.
+## Results (real data, 2026-12-19)
+Run on Quentin's laptop: 1,179 combine rows (2009-2026). 460 of our 660
+picks attended (73% of first-rounders, 66% of second-rounders), 373 did
+the drills. 458 of 474 matched picks measured in their draft year, which
+confirms we read the NBA's season labels correctly. Three checks pass;
+the fourth flagged three standing reaches under 90 inches (Shane Larkin,
+Kay Felder, Tyler Ulis). Those are real: all three are 5'9"-5'11" guards.
+The range now starts at 85.
+
+Spot check: Gobert 7'0.5" barefoot with a 7'8.5" wingspan, Draymond a
++7.5" ape index, Kawhi +9". Jokić, Giannis, Mikal Bridges and Anthony
+Bennett have no numbers (didn't attend, or skipped the measuring).
+
+### The finding: once you know the pick, the combine tells you almost nothing
+**No measurement passed the consistency rule** (same sign, 0.10+ in both
+halves). The strongest overall, pick-adjusted, with later impact:
+
+| measurement | pick-adjusted | 2010-15 | 2016-20 |
+|---|---|---|---|
+| lane agility time (quicker = better) | -0.10 | -0.13 | -0.03 |
+| standing reach + max vertical | -0.08 | -0.08 | -0.07 |
+| wingspan | -0.04 | 0.00 | -0.10 |
+| max vertical | -0.01 | -0.06 | +0.02 |
+
+All of these are inside what random numbers produced in our test run.
+
+**What it means:** teams already look at the combine when they pick, so
+whatever a wingspan or a vertical tells you is already "priced into" the
+pick. It's the same thing analysis 1 found for age at the draft: it
+matters a lot raw, but nothing once you know the pick. For finding a
+*steal*, the combine doesn't help. A long-armed wing taken at #25 does
+about as well as a short-armed wing taken at #25.
+
+**Within size groups** (about 120-200 players each, where noise reached
+0.30): quicker lane agility goes with more later minutes for guards
+(-0.20) and bigs (-0.20), and lower body fat for bigs (-0.24). These are
+the only hints worth re-checking later, and none is strong enough to
+trust yet. For wings, longer wingspan went slightly *against* later
+production (-0.11), the opposite of the usual "defensive wing" story,
+but also inside the noise.
+
+**Caveats:** only players who attended count, and many top picks and
+almost all international players didn't. Analysis 1's caveats apply too.
+
+### Where this leaves the prospect question
+Body measurements won't spot a bust or a steal on their own. What a
+player *did* (production) was far stronger in analysis 1, which is why
+college production from BartTorvik is next. The combine numbers stay in
+the database for context: size groups, and as a check on whether college
+numbers mean something different for guards, wings and bigs.

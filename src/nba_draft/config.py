@@ -218,7 +218,7 @@ COMBINE_RAW_DIR = RAW_DIR / "combine"
 COMBINE_SANE_RANGES = {
     "height_wo_shoes": (66, 92),
     "wingspan": (66, 100),
-    "standing_reach": (90, 125),
+    "standing_reach": (85, 125),  # 85, not 90: 5'9"-5'11" guards reach 88-90 (D48)
     "weight": (140, 360),
     "max_vertical": (20, 50),
     "lane_agility_time": (9, 15),
