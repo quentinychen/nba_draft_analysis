@@ -168,8 +168,15 @@ def build_board(model: dict, history: pd.DataFrame, college: pd.DataFrame, seaso
 def score_recent_draftees(model: dict, history: pd.DataFrame, college: pd.DataFrame,
                           drafts: pd.DataFrame, aliases: pd.DataFrame | None = None) -> pd.DataFrame:
     """Players drafted after 2020 (not in the training set): their final college
-    season's score next to where they were actually picked."""
-    picks = drafts[drafts["organization_type"].fillna("").str.startswith("College")]
+    season's score next to where they were actually picked.
+
+    Only drafts whose last college season is loaded are scored. Without it, a
+    2025 draftee would be matched to an older season (say his 2023 freshman
+    year) and scored on numbers that weren't his final ones.
+    """
+    loaded = set(college["season"].unique())
+    picks = drafts[drafts["organization_type"].fillna("").str.startswith("College")
+                   & drafts["draft_year"].isin(loaded)]
     m = match_college_picks(picks, college, aliases)
     final = m.merge(college, left_on=["torvik_id", "final_season"], right_on=["torvik_id", "season"])
     final = add_college_features(final).merge(

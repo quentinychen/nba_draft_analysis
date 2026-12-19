@@ -112,7 +112,9 @@ def download_live(seasons: list[int] | None = None, raw_dir: Path = TORVIK_LIVE_
                     wait *= 2
         if text is None:
             results[season] = f"FAILED: {error}"
-            print(f"{season}: FAILED after {max_attempts} tries ({error})")
+            print(f"{season}: FAILED after {max_attempts} tries ({error}).\n"
+                  f"   barttorvik.com sometimes asks for a human check. Open {live_url(season)}\n"
+                  f"   in your browser, save the page as {dest}, then run with --offline.")
             continue
         tmp = dest.with_suffix(".part")
         tmp.write_text(text, encoding="utf-8")

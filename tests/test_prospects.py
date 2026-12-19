@@ -133,3 +133,19 @@ def test_nba_so_far_counts_minutes_per_season_since_the_draft():
     r, s = nba_so_far(recent, seasons, 2025)
     assert r.loc[0, "nba_min_per_season"] == 2000 and s["n"] == 12
     assert s["score_corr"] == pytest.approx(1.0) and s["pick_corr"] == pytest.approx(1.0)
+
+
+def test_recent_draftees_need_their_final_season_loaded():
+    from nba_draft.prospects import score_recent_draftees
+    h = history()
+    m = fit_ridge(h, ["bpm", "class_year"])
+    college = pd.DataFrame({"torvik_id": [1, 2], "season": [2023, 2023], "player": ["A Guy", "B Guy"],
+                            "min_pct": 70.0, "torvik_pick": np.nan, "exp": "Fr", "conf": "ACC",
+                            "ast": 10.0, "tov": 10.0, "three_a": 50.0, "two_a": 100.0,
+                            "rim_a": 40.0, "bpm": [8.0, 6.0]})
+    drafts = pd.DataFrame({"player_id": [10, 20], "player_name": ["A Guy", "B Guy"],
+                           "draft_year": [2023, 2025], "overall_pick": [5, 30],
+                           "organization_type": "College/University"})
+    import nba_draft.prospects as pr
+    r = score_recent_draftees(m, h, college.assign(class_year=1.0), drafts)
+    assert list(r["player_name"]) == ["A Guy"]      # 2025 season isn't loaded: not scored
