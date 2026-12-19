@@ -96,9 +96,63 @@ high. What flagged Bennett was his first two NBA seasons (step 9).
   the honest test beat the real draft order, or make the "after removing
   the pick" number clearly positive?* If not, it isn't a pre-draft edge.
 
-## Real results (laptop run)
+## Real results (laptop run, 2026-12-19)
 
-_To be filled in after the first real run with the 2024-2027 seasons._
+**Downloads.** The current season (2027 = 2026-27, 5,159 players) downloaded.
+2024, 2025 and 2026 were refused with "HTTP 405 Not Allowed": barttorvik.com
+sits behind a "human verification" check (Amazon's web firewall) that
+sometimes stops scripts. It isn't a bug in our code, and we don't try to
+get around it. If running again doesn't get through, save each season by hand:
+
+1. Open `https://barttorvik.com/getadvstats.php?year=2024&csv=1` in your
+   browser (it can show you the human check; the script can't pass it).
+2. Save the page (Ctrl+S) as `data\raw\college_live\torvik_2024.csv`.
+   Do the same for 2025 and 2026.
+3. Run `python scripts\prospect_board.py --offline`.
+
+**The model and the honest test** came out exactly as in the cloud run
+above (they only use 2010-2020).
+
+**New players (drafted 2021 onward), with this first run:** 191 college
+picks, college score against NBA minutes per season so far: **+0.28**,
+real pick **+0.52**, score after removing the pick **+0.03**. Same story
+on players the model never saw: sensible, but no edge over the teams.
+
+One fix came out of this run. Without the 2024-2026 seasons, 2024-2026
+draftees were matched to an *older* college season (Ryan Kalkbrenner's
+and Alex Karaban's from 2023), so their scores weren't based on their
+final seasons. The script now only scores a draft class once its final
+college season is loaded. Those classes come back once the three files
+are saved.
+
+**The board (2026-27 season, about a month in, 2,267 regulars).** The
+top 10:
+
+| | player | school | class | score | college BPM | comps (pick, outcome percentile) |
+|---|---|---|---|---|---|---|
+| 1 | Luigi Suigo | Villanova | Fr | 100 | +12.1 | Embiid, Towns, Onuaku |
+| 2 | Quentin Coleman | Illinois | Fr | 100 | +13.6 | J. Adams, Oladipo, Haliburton |
+| 3 | Ethan Brown | Illinois | Fr | 99 | +12.0 | Haliburton, Diebler, Bridges |
+| 4 | Adonis Ratliff | USC | Fr | 98 | +10.5 | Jaren Jackson Jr., Isaac, Okeke |
+| 5 | Malachi Moreno | Kentucky | So | 98 | +12.1 | Okongwu, Carter Jr., Towns |
+| 6 | Joe Philon III | UCLA | Fr | 98 | +10.1 | Noel, Okeke, Cauley-Stein |
+| 7 | Caleb Holt | Arizona | Fr | 98 | +9.9 | J. Adams, Caldwell-Pope, X. Henry |
+| 8 | Michael Ruzic | LSU | Fr | 97 | +10.0 | J. Hayes, Fernando, Carter Jr. |
+| 9 | Toni Bryant | Missouri | Fr | 96 | +10.3 | J. Hayes, Jackson Jr., D.J. Wilson |
+| 10 | Jordan Scott | Michigan St. | So | 95 | +11.8 | Okeke, Vassell, Tillman |
+
+How to read it:
+- **Early-season numbers are noisy.** About ten games in, a few big
+  nights move BPM a lot. The board will settle by February.
+- **It leans to young bigs.** Being young and productive is what the model
+  rewards most, and freshman bigs with blocks and rebounds post big BPMs.
+  Step 11 found nothing in shot profile to correct for that.
+- **Comps mix hits and misses** (Embiid next to Onuaku) on purpose: they
+  show how wide the range of outcomes is for a college profile, which is
+  the honest message of this whole step.
+- **Players with no recruiting score** (Habhab, Gwath, Benjamin) are
+  under-the-radar names the stats like. That's the kind of player a
+  stats-only first sort is good for flagging.
 
 ## Files
 - `src/nba_draft/torvik_live.py`: download and read barttorvik.com seasons
