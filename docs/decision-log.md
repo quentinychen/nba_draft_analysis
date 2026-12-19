@@ -480,3 +480,44 @@ minutes. Scoring walk-ons with 3 games would be guessing outside what it
 has seen. 40% of team minutes is roughly a starter or main rotation
 player; 5 games because the current season is only a month old in
 December.
+
+## Step 11: college shot profile
+
+### D59. Shot profile is also tested inside three size groups
+**Why:** the same number means different things by position: a big taking
+3s is unusual, a guard taking 3s isn't. Height (listed college inches) is
+the only position measure every player has, so the groups are guards (6-5
+and under), wings (6-6 to 6-8) and bigs (6-9 and up), about 175 players
+each. Testing 21 combinations makes luck more likely, so a hint that
+passes also needs a basketball reason before we lean on it.
+
+## Step 12: age at the draft
+
+### D60. Age at the draft is measured to June 25 of the draft year
+**Why:** NBA drafts are held in the last week of June, and nba_api's draft
+history has no date. One fixed day is within about a week of the real
+draft, which is nothing next to the 1-4 year age gaps we compare. The
+2020 draft was held in November (COVID), so 2020 ages are about five
+months too young; all 2020 picks are shifted alike, so rankings within
+the class don't change.
+
+## Step 13: team context
+
+### D61. Team context from NBA standings and each team-season's head coach
+**Why:** both come from stats.nba.com, like the rest of our NBA data, with
+team IDs that match ours. The coach table lists the coach at season's
+end, so a mid-season firing counts as a change that season. Coaching
+changes are counted on the player's rookie team over his first two
+seasons whether or not he was still there, because counting only seasons
+he played would give players who washed out fewer chances to "see" a
+change and bias the result.
+
+## Step 14: games missed in college
+
+### D62. "Games missed" means college availability, from Torvik's game counts
+**Why:** there's no public injury history for college players that we can
+use, but Torvik has games played for every season, for every prospect,
+before the draft. It can't separate injury from suspension or eligibility,
+so the step is named and read as availability. A team's schedule length
+is taken as its most-used player's games because Torvik has no schedule
+table.
