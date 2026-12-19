@@ -24,7 +24,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 6 | Streamlit app | placeholder page exists |
 | 7 | Draft combine measurements (height, wingspan, vertical, agility) | ✅ 460 of 660 picks measured; no measurement predicts a career once the pick is known ([step 7](docs/steps/07-combine.md)) |
 | 8 | College stats from BartTorvik | ✅ 531 of 535 college picks matched; only assist-to-turnover beats the draft slot ([step 8](docs/steps/08-college.md)) |
-| 9 | Steal-and-bust watch: 2021-2025 picks scored on early signals, benchmarked on Bennett, Wiseman, Okafor | 🔨 built, waiting for the first run on the laptop ([step 9](docs/steps/09-watch-list.md)) |
+| 9 | Steal-and-bust watch: 2021-2025 picks scored on early signals, benchmarked on Bennett, Wiseman, Okafor | ✅ score holds up on new players (+0.53); 3 bust warnings, 19 on steal watch ([step 9](docs/steps/09-watch-list.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start

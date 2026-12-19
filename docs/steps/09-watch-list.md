@@ -93,6 +93,85 @@ warning, nearest to Bennett. Brogdon, Derrick White and Brandon Clarke
 were on the steal watch. That's the right answer for those players, which
 is what a stand-in can show.
 
-## Results
-Not run on real 2021-2025 data yet (it needs the laptop). The results go
-here after the first run.
+## Results (real data, Quentin's laptop, 2026-12-19)
+293 picks drafted 2021-2025, 205 with 500+ minutes in their first two NBA
+seasons (through 2025-26). The 2025 class has only one season so far, so
+their scores are a first look.
+
+### First: does the score work on players it never saw? Yes.
+The 2021-2023 classes have already played seasons 3 and later. Their
+early scores went with their minutes per season since at **+0.53** (125
+players), almost exactly what analysis 1 found for 2010-2020 (+0.56). By
+fifths of the score:
+
+| early score fifth | median score | minutes per season since |
+|---|---|---|
+| 1 (lowest) | 26 | 408 |
+| 2 | 47 | 861 |
+| 3 | 53 | 996 |
+| 4 | 62 | 1,485 |
+| 5 (highest) | 73 | 1,748 |
+
+The bottom fifth plays about a quarter as much as the top fifth.
+
+### Bust warnings (lottery picks, score 25 or under)
+All three are nearest to Anthony Bennett of the bust benchmarks:
+
+| player | pick | early score | what stands out |
+|---|---|---|---|
+| Johnny Davis | #10, 2022 | 9 | PIE .042, 45% TS, 55% FT, -9 per 100; distance to Bennett 0.23 (very close) |
+| Jett Howard | #11, 2023 | 17 | under 10 minutes a game, PIE .047 |
+| James Bouknight | #11, 2021 | 23 | PIE .054, 46% TS, -8 per 100 |
+
+History: no lottery pick in this zone became a star (2010-2020).
+
+Lottery picks just above the line (25-40, "in between" but worth
+watching): Cody Williams (#10, 2024) 27, Rob Dillingham (#8, 2024) 28,
+Tidjane Salaün (#6, 2024) 35, Joshua Primo (#12, 2021) 36, Devin Carter
+(#13, 2024) 38. Nikola Topić (#12, 2024), Khaman Maluach (#10, 2025) and
+Noa Essengue (#12, 2025) haven't played 500 minutes yet, so no score.
+
+### Steal watch (pick 15+, score 70 or over): 19 players
+The top of the list:
+
+| player | pick | early score | closest comps |
+|---|---|---|---|
+| Ajay Mitchell | #38, 2024 | 88 | Desmond Bane, Immanuel Quickley, Monté Morris (+14 per 100) |
+| Cam Spencer | #53, 2024 | 83 | Isaiah Thomas, Tyrese Maxey, Monté Morris (95% FT, 64% TS) |
+| Trey Murphy III | #17, 2021 | 82 | Malcolm Brogdon, Cameron Johnson, Luke Kennard |
+| Jared McCain | #16, 2024 | 77 | Luke Kennard, Payton Pritchard, Cameron Johnson |
+| Baylor Scheierman | #30, 2024 | 76 | Payton Pritchard, Davis Bertans, Luke Kennard |
+| Corey Kispert | #15, 2021 | 75 | Mikal Bridges, Landry Shamet, Cameron Johnson |
+| Herbert Jones | #35, 2021 | 74 | Landry Shamet, Cameron Johnson, Mikal Bridges |
+
+Also: Kasparas Jakučionis, Ryan Kalkbrenner, Kel'el Ware, Brandin
+Podziemski, Tristan da Silva, Jaime Jaquez Jr., Nikola Jović, Quentin
+Grimes, Javon Small, Quinten Post, Bones Hyland, Jaylon Tyson.
+
+**Herbert Jones is the defensive-wing case Quentin asked about:** a #35
+pick who played 30 minutes a game from the start. His comps are 3-and-D
+wings (Bridges, Cameron Johnson), and his defense mostly doesn't show in
+the score, so if anything the score undersells him.
+
+The steal list leans towards **shooters** (FT% 80-95%, TS% 57-64%), which
+is what the score rewards. Most players' nearest bust benchmark is far
+away (distance about 1), as it should be.
+
+### Living up to it (lottery, 70+): 21 players
+Led by Kon Knueppel (#4, 2025) 96 after one season, Jalen Williams (#12,
+2022) 91, Chet Holmgren (#2, 2022) 90, Victor Wembanyama (#1, 2023) 87.
+Cooper Flagg (#1, 2025) is at 77 after one season: strong PIE (.128),
+but the team was -5 per 100 with him on the floor.
+
+### The bust benchmarks, confirmed on real data
+Same as the stand-in: Bennett, Wiseman and Okafor all had about 0.5
+assists per turnover in college and -12 to -15 per 100 in their first
+two NBA seasons. Only Bennett had a low early score. The combine columns
+are blank for all three: none of them did the full measurements.
+
+### Limits
+- A score is two seasons of box-score numbers. Defense, injuries and
+  role (a rookie on a contender plays less) aren't in it.
+- 2025 draftees have one season: treat their scores as provisional.
+- The zones come from 2010-2020 odds, which are small samples (a few
+  dozen players per cell).
