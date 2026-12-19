@@ -454,3 +454,29 @@ where history's outcomes were clearest (no stars at 25 and under; most
 became starters at 70 and over). The lottery / pick-15 split matches the
 question: a lottery pick is expected to be good, so a low score there is a
 bust warning, and a high score after pick 15 is a steal.
+
+## Step 10: pre-draft prospect score and board
+
+### D56. Seasons 2024 onward come from barttorvik.com directly
+**Why:** the toRvik-data copy on GitHub (D49) stops at 2022-23, and the
+2024-2026 draftees and this year's prospects need newer seasons. Torvik's
+own CSV export is the same data, from the same author, in the same units
+(checked against Brandon Miller's 2023 row). It is read by column position
+because the file has no header, with checks that stop the run if the
+layout changes. Where both sources have a season, the GitHub copy wins so
+step 8 doesn't change.
+
+### D57. The prospect model is a ridge regression on 17 college numbers, without the pick
+**Why:** the goal is the best player available before the draft, so the
+pick can't be an input. A weighted sum is easy to read (one weight per
+number) and ridge keeps any one number from taking over with only 531
+players to learn from. It is judged by a split-half test against the real
+draft order, the same halves as D46, not by how well it fits the players
+it learned from.
+
+### D58. The board lists college regulars only
+**Why:** the model learned from drafted players, who nearly all played big
+minutes. Scoring walk-ons with 3 games would be guessing outside what it
+has seen. 40% of team minutes is roughly a starter or main rotation
+player; 5 games because the current season is only a month old in
+December.

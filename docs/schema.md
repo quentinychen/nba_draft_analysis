@@ -19,7 +19,7 @@ players (player_id) ──┬── draft_picks        one row per pick         
 salary_cap (season)                                            [step 3, live]
 pick_baselines (overall_pick)  what each pick slot usually gives [step 5, live]
 combine_measurements (player_id, combine_year)  every combine attendee, drafted by us or not [step 7]
-college_player_seasons (torvik_id, season)  every D-I player-season 2008-2023 [step 8]
+college_player_seasons (torvik_id, season)  every D-I player-season 2008-2027 [steps 8, 10]
 college_matches (player_id -> torvik_id)  which Torvik player each college pick is [step 8]
 
 Every table links back to `players` through `player_id` (the NBA's own ID).
@@ -167,7 +167,7 @@ our picks), so it has no foreign key to `players`. Joins to our tables on
 
 ### college_player_seasons, college_matches (step 8, from BartTorvik)
 `college_player_seasons` is every Division I player-season Torvik has,
-2008-2023, keyed by Torvik's own player ID and the year the season ended
+2008-2023 (step 8) plus 2024 onward from barttorvik.com (step 10), keyed by Torvik's own player ID and the year the season ended
 (2015 = 2014-15). Rates are Torvik's: per 100 possessions or percentages.
 Column meanings are commented in `sql/schema.sql`. `college_matches` links
 our college picks (`player_id`) to `torvik_id`, with his last college

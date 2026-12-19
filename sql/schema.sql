@@ -262,7 +262,8 @@ CREATE TABLE IF NOT EXISTS combine_measurements (
 -- data/raw/college/ by scripts/load_college.py. See docs/steps/08-college.md.
 -- =====================================================================
 
--- Every Division I player-season Torvik has, 2008-2023 (not only our
+-- Every Division I player-season Torvik has, 2008-2023 from the GitHub copy
+-- plus 2024 onward from barttorvik.com (step 10, D56) (not only our
 -- picks, so prospects can be looked up later). Rates are per 100
 -- possessions or percentages, as Torvik gives them.
 CREATE TABLE IF NOT EXISTS college_player_seasons (

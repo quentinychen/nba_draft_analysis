@@ -24,7 +24,8 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 6 | Streamlit app | placeholder page exists |
 | 7 | Draft combine measurements (height, wingspan, vertical, agility) | ✅ 460 of 660 picks measured; no measurement predicts a career once the pick is known ([step 7](docs/steps/07-combine.md)) |
 | 8 | College stats from BartTorvik | ✅ 531 of 535 college picks matched; only assist-to-turnover beats the draft slot ([step 8](docs/steps/08-college.md)) |
-| 9 | Steal-and-bust watch: 2021-2025 picks scored on early signals, benchmarked on Bennett, Wiseman, Okafor | 🔨 built, waiting for the first run on the laptop ([step 9](docs/steps/09-watch-list.md)) |
+| 9 | Steal-and-bust watch: 2021-2025 picks scored on early signals, benchmarked on Bennett, Wiseman, Okafor | ✅ score holds up on new players (+0.53); 3 bust warnings, 19 on steal watch ([step 9](docs/steps/09-watch-list.md)) |
+| 10 | Pre-draft prospect score and best-player-available board (college seasons through 2026-27 from barttorvik.com) | 🔧 built; college numbers alone don't beat the real draft order ([step 10](docs/steps/10-prospect-board.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
@@ -89,6 +90,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/07-combine.md](docs/steps/07-combine.md): step 7, draft combine measurements and which ones matter
 - [docs/steps/08-college.md](docs/steps/08-college.md): step 8, college stats from BartTorvik and which ones matter
 - [docs/steps/09-watch-list.md](docs/steps/09-watch-list.md): step 9, the steal-and-bust watch for 2021-2025 picks
+- [docs/steps/10-prospect-board.md](docs/steps/10-prospect-board.md): step 10, the pre-draft prospect score and board
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 
@@ -99,6 +101,7 @@ tests/      Automated tests, run with `pytest`
   [gabriel1200/site_Data](https://github.com/gabriel1200/site_Data). We download
   it for personal analysis and don't republish it (see decision D18).
 - **College stats:** [BartTorvik](https://barttorvik.com), through the published
-  [toRvik-data](https://github.com/andreweatherman/toRvik-data) copy (decisions D43, D49).
+  [toRvik-data](https://github.com/andreweatherman/toRvik-data) copy for 2008-2023 and barttorvik.com's own CSV export for 2024 onward
+  (decisions D43, D49, D56).
   Personal, non-commercial use; not republished.
 - **Draft combine:** stats.nba.com, through nba_api (step 7).
