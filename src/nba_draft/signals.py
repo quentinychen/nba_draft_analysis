@@ -179,6 +179,15 @@ def build_signal_table(picks: pd.DataFrame, seasons: pd.DataFrame) -> pd.DataFra
 # 3. Correlations
 # ---------------------------------------------------------------------------
 
+def spearman(a: pd.Series, b: pd.Series) -> float:
+    """Spearman correlation: rank both columns, then the ordinary correlation of the ranks.
+
+    That is exactly what Spearman is. Doing it by hand means we don't need
+    scipy, which pandas asks for when you write .corr(method="spearman").
+    """
+    return float(a.rank().corr(b.rank()))
+
+
 def _remove_pick_effect(values: pd.Series, picks: pd.Series) -> pd.Series:
     """What's left of `values` (as ranks) after taking out what draft position explains.
 
@@ -202,7 +211,7 @@ def pick_adjusted_correlation(df: pd.DataFrame, feature: str, outcome: str) -> t
     m = df[[feature, outcome, "overall_pick"]].dropna()
     if len(m) < 10 or m[feature].nunique() < 2 or m[outcome].nunique() < 2:
         return float("nan"), float("nan"), len(m)   # too few players, or nothing varies
-    raw = m[feature].corr(m[outcome], method="spearman")
+    raw = spearman(m[feature], m[outcome])
     rx = _remove_pick_effect(m[feature], m["overall_pick"])
     ry = _remove_pick_effect(m[outcome], m["overall_pick"])
     return float(raw), float(rx.corr(ry)), len(m)
@@ -339,7 +348,7 @@ def build_signals_report(df: pd.DataFrame) -> str:
     add(f"Picks: {len(df)}. With {EARLY_MIN_MINUTES}+ minutes in their first {EARLY_SEASONS} "
         f"NBA seasons: {len(q)} (only these get early numbers and a score).")
     add("")
-    pick_corr = q[["overall_pick", "later_min", "later_impact", "next_cap_share"]].corr("spearman")
+    pick_corr = q[["overall_pick", "later_min", "later_impact", "next_cap_share"]].rank().corr()
     add("For comparison, draft position alone vs later outcome (Spearman; negative = earlier pick does better):")
     add("  " + ", ".join(f"{OUTCOMES[o]}: {pick_corr.loc['overall_pick', o]:+.2f}" for o in OUTCOMES))
     add("")
