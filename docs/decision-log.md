@@ -511,3 +511,13 @@ changes are counted on the player's rookie team over his first two
 seasons whether or not he was still there, because counting only seasons
 he played would give players who washed out fewer chances to "see" a
 change and bias the result.
+
+## Step 14: games missed in college
+
+### D62. "Games missed" means college availability, from Torvik's game counts
+**Why:** there's no public injury history for college players that we can
+use, but Torvik has games played for every season, for every prospect,
+before the draft. It can't separate injury from suspension or eligibility,
+so the step is named and read as availability. A team's schedule length
+is taken as its most-used player's games because Torvik has no schedule
+table.
