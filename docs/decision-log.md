@@ -428,3 +428,29 @@ differences are fixed by hand in `reference/college_aliases.csv`. The check
 **Why:** it's the most recent and complete picture teams had, and it's
 what every college pick has (one-and-done players have nothing else).
 Career averages could be tried later.
+
+## Step 9: steal-and-bust watch
+
+### D52. 2021-2025 drafts stay out of draft_picks
+**Why:** every step so far is a study of 2010-2020, whose careers are long
+enough to judge. Adding unfinished careers to draft_picks would quietly
+change every grade, baseline and correlation. The watch classes are kept
+as raw CSVs and scored in memory.
+
+### D53. Watch players are scored against the 2010-2020 history, not their own class
+**Why:** a percentile among one class would grade on a curve: a weak
+class would still have a "90". Ranking each number against the 438
+qualified historical players keeps the score's meaning (and analysis 1's
+odds) the same.
+
+### D54. Bust benchmarks: Bennett, Wiseman, Okafor
+**Why:** Quentin asked to benchmark busts on #1-type picks, starting with
+Bennett. These are the three top-3 picks of 2010-2020 with the weakest
+impact in seasons 3-6, chosen by that rule, not by reputation.
+
+### D55. Zones at 25 and 70
+**Why:** about the bottom and top fifths of analysis 1's early score,
+where history's outcomes were clearest (no stars at 25 and under; most
+became starters at 70 and over). The lottery / pick-15 split matches the
+question: a lottery pick is expected to be good, so a low score there is a
+bust warning, and a high score after pick 15 is a steal.
