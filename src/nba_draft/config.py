@@ -199,3 +199,28 @@ EARLY_SCORE_PARTS = ["mpg", "pie", "ts_pct", "plus_minus_100", "ft_pct"]
 STAR_PERCENTILE = 0.90
 STARTER_LATER_MINUTES = 5400
 WASHED_OUT_LATER_MINUTES = 1000
+
+
+# ---------------------------------------------------------------------------
+# Step 7: draft combine measurements (docs/steps/07-combine.md)
+# ---------------------------------------------------------------------------
+# Combines to download, by the year they were held. We take more than our
+# 2010-2020 drafts on purpose: 2009 catches players who measured a year
+# early, and 2021-2026 lets us look up current prospects (e.g. 2026 picks)
+# later. One download per combine, so this is 18 calls.
+COMBINE_FIRST_YEAR = 2009
+COMBINE_LAST_YEAR = 2026
+COMBINE_RAW_DIR = RAW_DIR / "combine"
+
+# Sanity ranges for the data checks (inches / pounds / seconds). A value
+# outside these is almost certainly a typo in the source, e.g. wingspan in
+# feet instead of inches.
+COMBINE_SANE_RANGES = {
+    "height_wo_shoes": (66, 92),
+    "wingspan": (66, 100),
+    "standing_reach": (90, 125),
+    "weight": (140, 360),
+    "max_vertical": (20, 50),
+    "lane_agility_time": (9, 15),
+    "three_quarter_sprint": (2.8, 4.0),
+}

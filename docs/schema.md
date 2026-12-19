@@ -18,6 +18,7 @@ players (player_id) ──┬── draft_picks        one row per pick         
 
 salary_cap (season)                                            [step 3, live]
 pick_baselines (overall_pick)  what each pick slot usually gives [step 5, live]
+combine_measurements (player_id, combine_year)  every combine attendee, drafted by us or not [step 7]
 
 Every table links back to `players` through `player_id` (the NBA's own ID).
 That shared column is what lets us JOIN a pick to its salary and its stats.
@@ -145,6 +146,22 @@ count half); `*_grade` = A (80+), B (60+), C (40+), D (20+), F.
 | rookie_cap_pct, cost_cap_pct | Rookie pay as % of cap (added up); the same with a 1%-a-season floor |
 | value_per_cap, value_pct, value_grade | Impact minutes per 1% of cap, and vs his band |
 | market_vs_production | `agrees`, `paid_less_than_produced`, `paid_more_than_produced`, or blank |
+
+### combine_measurements (step 7, facts from stats.nba.com)
+One row per player per combine he attended, **every attendee** (not only
+our picks), so it has no foreign key to `players`. Joins to our tables on
+`player_id`. Blank = didn't attend that part (many top picks skip drills).
+| column | meaning |
+|---|---|
+| player_id, combine_year | Primary key: NBA player ID and the year the combine was held |
+| player_name, position | As listed at the combine |
+| height_wo_shoes, height_w_shoes | Inches |
+| weight, body_fat_pct | Pounds, % |
+| wingspan, standing_reach | Inches |
+| hand_length, hand_width | Inches |
+| standing_vertical, max_vertical | Inches, no step / running start |
+| lane_agility_time, three_quarter_sprint | Seconds, lower is better |
+| bench_press | Reps of 185 lb |
 
 ## Example query
 Every 2015 first-rounder with his verdict:

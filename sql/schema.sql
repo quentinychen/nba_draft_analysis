@@ -224,3 +224,33 @@ CREATE TABLE IF NOT EXISTS rookie_grades (
     market_vs_production TEXT             -- 'paid_less_than_produced', 'paid_more_than_produced',
                                           -- 'agrees', or blank if no market grade
 );
+
+
+-- =====================================================================
+-- Step 7 (combine): combine_measurements
+-- Facts from stats.nba.com's draft combine pages, one row per player per
+-- combine he attended. EVERY attendee is kept, drafted by us or not, so
+-- later we can look up current prospects. No foreign key to players for
+-- that reason. Rebuilt from data/raw/combine/ by scripts/load_combine.py.
+-- See docs/steps/07-combine.md.
+-- =====================================================================
+CREATE TABLE IF NOT EXISTS combine_measurements (
+    player_id             INTEGER NOT NULL,  -- NBA PERSON_ID, same as players.player_id
+    combine_year          INTEGER NOT NULL,  -- year the combine was held (May/June), e.g. 2014
+    player_name           TEXT,
+    position              TEXT,              -- as listed at the combine, e.g. 'SF-SG'
+    height_wo_shoes       REAL,              -- inches, barefoot
+    height_w_shoes        REAL,              -- inches
+    weight                REAL,              -- pounds
+    wingspan              REAL,              -- inches, fingertip to fingertip
+    standing_reach        REAL,              -- inches, standing flat-footed, one arm up
+    body_fat_pct          REAL,
+    hand_length           REAL,              -- inches
+    hand_width            REAL,              -- inches
+    standing_vertical     REAL,              -- inches, no step
+    max_vertical          REAL,              -- inches, running start
+    lane_agility_time     REAL,              -- seconds, lower is better
+    three_quarter_sprint  REAL,              -- seconds, lower is better
+    bench_press           REAL,              -- reps of 185 lb
+    PRIMARY KEY (player_id, combine_year)
+);
