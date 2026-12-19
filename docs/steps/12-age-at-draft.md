@@ -15,6 +15,11 @@ python scripts\age_at_draft.py --offline   # report from saved birthdates only
 Each birthdate is saved as it arrives (`data\raw\birthdates.csv`), so if
 the run stops, just start it again.
 
+For a few picks who never played in the NBA, stats.nba.com answers
+without a player table (nba_api shows `KeyError: 'resultSet'`). That
+happens every time for those players, so it's saved as "no birthdate"
+instead of being retried.
+
 ## How it works
 1. **Birthdates** for every 2010-2020 college pick from stats.nba.com
    (`CommonPlayerInfo`, one call per player).

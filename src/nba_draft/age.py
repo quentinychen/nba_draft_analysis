@@ -46,7 +46,13 @@ def fetch_birthdate(player_id: int) -> str:
     """'1996-03-14' from stats.nba.com, or '' if the NBA has none."""
     from nba_api.stats.endpoints import commonplayerinfo
 
-    info = commonplayerinfo.CommonPlayerInfo(player_id=player_id, timeout=60).get_data_frames()[0]
+    try:
+        info = commonplayerinfo.CommonPlayerInfo(player_id=player_id, timeout=60).get_data_frames()[0]
+    except KeyError:
+        # The site answered, but with no player table (nba_api then fails on
+        # 'resultSet'). It happens every time for a few picks who never
+        # played in the NBA, so it's "no birthdate", not a hiccup to retry.
+        return ""
     if info.empty or not str(info.loc[0, "BIRTHDATE"]).strip():
         return ""
     return str(info.loc[0, "BIRTHDATE"])[:10]
