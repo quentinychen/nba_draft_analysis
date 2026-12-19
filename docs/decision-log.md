@@ -405,3 +405,26 @@ question is about wings.
 **Why:** the first real run flagged Shane Larkin, Kay Felder and Tyler
 Ulis (88.5-89.5). All three are 5'9"-5'11" guards, so the numbers are real
 and the range was wrong.
+
+## Step 8: college stats
+
+### D49. Torvik data comes from the toRvik-data copy on GitHub, not barttorvik.com
+**Why:** the same numbers as Torvik's site, already split into one file
+per season (advanced, box, shooting), served from GitHub, so it downloads
+from the cloud too and puts no load on Torvik's own site. It also records
+each player's NBA draft pick, which lets us check every match.
+**Trade-off:** it's a copy kept by the toRvik package's author, with no
+licence file, and it stops at the 2022-23 season. For 2024+ (current
+prospects) we'd read barttorvik.com directly from the laptop.
+
+### D50. Picks are matched to Torvik by normalized name within 5 seasons of the draft, plus hand aliases
+**Why:** Torvik has no NBA player ID. Names are normalized (accents,
+punctuation, Jr./II/III/IV removed). Two Torvik players with the same name
+are split by Torvik's recorded draft pick, then minutes. Nine name
+differences are fixed by hand in `reference/college_aliases.csv`. The check
+"Torvik's pick agrees with ours" passed for all 531 matches.
+
+### D51. Analyse the final college season only
+**Why:** it's the most recent and complete picture teams had, and it's
+what every college pick has (one-and-done players have nothing else).
+Career averages could be tried later.

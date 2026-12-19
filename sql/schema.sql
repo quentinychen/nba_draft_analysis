@@ -254,3 +254,53 @@ CREATE TABLE IF NOT EXISTS combine_measurements (
     bench_press           REAL,              -- reps of 185 lb
     PRIMARY KEY (player_id, combine_year)
 );
+
+
+-- =====================================================================
+-- Step 8 (college): college_player_seasons, college_matches
+-- From BartTorvik (via the toRvik-data copy on GitHub, D49). Rebuilt from
+-- data/raw/college/ by scripts/load_college.py. See docs/steps/08-college.md.
+-- =====================================================================
+
+-- Every Division I player-season Torvik has, 2008-2023 (not only our
+-- picks, so prospects can be looked up later). Rates are per 100
+-- possessions or percentages, as Torvik gives them.
+CREATE TABLE IF NOT EXISTS college_player_seasons (
+    torvik_id     INTEGER NOT NULL,   -- Torvik's own player ID (not the NBA's)
+    season        INTEGER NOT NULL,   -- year the season ENDED: 2015 = 2014-15
+    player        TEXT,
+    team          TEXT,
+    conf          TEXT,               -- e.g. 'ACC', 'SEC', 'WCC'
+    pos           TEXT,               -- Torvik's role label, e.g. 'Wing F', 'Scoring PG'
+    exp           TEXT,               -- class: Fr, So, Jr, Sr
+    inches        REAL,               -- listed height
+    g             REAL,               -- games
+    min_pct       REAL,               -- % of team minutes he played
+    mpg           REAL,
+    usg           REAL,               -- usage %: share of team plays he finished
+    ortg REAL, drtg REAL,             -- points produced / allowed per 100 possessions
+    adj_oe REAL, adj_de REAL,         -- the same, adjusted for opponent strength
+    bpm REAL, obpm REAL, dbpm REAL,   -- box plus-minus: points per 100 above average (total, offense, defense)
+    porpag REAL, dporpag REAL,        -- Torvik's points over replacement per game (offense, defense)
+    ts REAL, efg REAL,                -- true shooting %, effective FG %
+    ft_pct REAL, ftm REAL, fta REAL,
+    three_m REAL, three_a REAL, three_pct REAL,
+    two_a REAL, rim_a REAL, rim_pct REAL,
+    oreb REAL, dreb REAL,             -- offensive / defensive rebound %
+    ast REAL, tov REAL,               -- assist rate, turnover rate
+    stl REAL, blk REAL,               -- steal %, block %
+    ftr REAL,                         -- free throws per field-goal attempt (x100)
+    pfr REAL,                         -- fouls per 40 minutes
+    rec REAL,                         -- recruiting ranking score (higher = better recruit)
+    torvik_pick REAL,                 -- NBA draft pick, as Torvik records it
+    PRIMARY KEY (torvik_id, season)
+);
+
+-- Which Torvik player each of our college picks is. One row per matched pick.
+CREATE TABLE IF NOT EXISTS college_matches (
+    player_id         INTEGER PRIMARY KEY REFERENCES players(player_id),
+    torvik_id         INTEGER NOT NULL,
+    final_season      INTEGER NOT NULL,   -- his last college season before the draft
+    college_seasons   INTEGER NOT NULL,   -- how many college seasons Torvik has for him
+    matched_by        TEXT NOT NULL       -- 'name' or 'alias' (reference/college_aliases.csv)
+);

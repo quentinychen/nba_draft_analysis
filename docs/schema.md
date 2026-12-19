@@ -19,6 +19,8 @@ players (player_id) ──┬── draft_picks        one row per pick         
 salary_cap (season)                                            [step 3, live]
 pick_baselines (overall_pick)  what each pick slot usually gives [step 5, live]
 combine_measurements (player_id, combine_year)  every combine attendee, drafted by us or not [step 7]
+college_player_seasons (torvik_id, season)  every D-I player-season 2008-2023 [step 8]
+college_matches (player_id -> torvik_id)  which Torvik player each college pick is [step 8]
 
 Every table links back to `players` through `player_id` (the NBA's own ID).
 That shared column is what lets us JOIN a pick to its salary and its stats.
@@ -162,6 +164,22 @@ our picks), so it has no foreign key to `players`. Joins to our tables on
 | standing_vertical, max_vertical | Inches, no step / running start |
 | lane_agility_time, three_quarter_sprint | Seconds, lower is better |
 | bench_press | Reps of 185 lb |
+
+### college_player_seasons, college_matches (step 8, from BartTorvik)
+`college_player_seasons` is every Division I player-season Torvik has,
+2008-2023, keyed by Torvik's own player ID and the year the season ended
+(2015 = 2014-15). Rates are Torvik's: per 100 possessions or percentages.
+Column meanings are commented in `sql/schema.sql`. `college_matches` links
+our college picks (`player_id`) to `torvik_id`, with his last college
+season and whether the match was by name or by a hand alias.
+
+Every pick's final college season:
+```sql
+SELECT p.player_name, d.overall_pick, c.team, c.bpm, c.dbpm, c.ast, c.tov
+FROM college_matches m
+JOIN college_player_seasons c ON c.torvik_id = m.torvik_id AND c.season = m.final_season
+JOIN draft_picks d USING (player_id) JOIN players p USING (player_id);
+```
 
 ## Example query
 Every 2015 first-rounder with his verdict:

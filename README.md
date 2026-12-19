@@ -23,6 +23,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 5 | Per-pick baselines and grades | ✅ every pick graded on production, market and value; all 5 checks pass ([step 5](docs/steps/05-grades.md)) |
 | 6 | Streamlit app | placeholder page exists |
 | 7 | Draft combine measurements (height, wingspan, vertical, agility) | ✅ 460 of 660 picks measured; no measurement predicts a career once the pick is known ([step 7](docs/steps/07-combine.md)) |
+| 8 | College stats from BartTorvik | ✅ 531 of 535 college picks matched; only assist-to-turnover beats the draft slot ([step 8](docs/steps/08-college.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
@@ -85,6 +86,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/steps/04-production.md](docs/steps/04-production.md): step 4, production stats and the rookie-deal summary
 - [docs/steps/05-grades.md](docs/steps/05-grades.md): step 5, how every pick is graded, and the first results
 - [docs/steps/07-combine.md](docs/steps/07-combine.md): step 7, draft combine measurements and which ones matter
+- [docs/steps/08-college.md](docs/steps/08-college.md): step 8, college stats from BartTorvik and which ones matter
 - [docs/analysis/01-early-signals.md](docs/analysis/01-early-signals.md): which early NBA numbers predict steals and busts (run `python scripts/find_signals.py`)
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 
@@ -94,3 +96,7 @@ tests/      Automated tests, run with `pytest`
 - **Salaries and salary cap:** the published dataset at
   [gabriel1200/site_Data](https://github.com/gabriel1200/site_Data). We download
   it for personal analysis and don't republish it (see decision D18).
+- **College stats:** [BartTorvik](https://barttorvik.com), through the published
+  [toRvik-data](https://github.com/andreweatherman/toRvik-data) copy (decisions D43, D49).
+  Personal, non-commercial use; not republished.
+- **Draft combine:** stats.nba.com, through nba_api (step 7).
