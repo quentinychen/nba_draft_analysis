@@ -98,11 +98,12 @@ high. What flagged Bennett was his first two NBA seasons (step 9).
 
 ## Real results (laptop run, 2026-12-19)
 
-**Downloads.** The current season (2027 = 2026-27, 5,159 players) downloaded.
-2024, 2025 and 2026 were refused with "HTTP 405 Not Allowed": barttorvik.com
-sits behind a "human verification" check (Amazon's web firewall) that
-sometimes stops scripts. It isn't a bug in our code, and we don't try to
-get around it. If running again doesn't get through, save each season by hand:
+**Downloads.** The current season (2027 = 2026-27) downloaded. 2024, 2025
+and 2026 were refused with "HTTP 405 Not Allowed": barttorvik.com sits
+behind a "human verification" check (Amazon's web firewall) that stops
+scripts. It isn't a bug in our code, and we don't try to get around it.
+Quentin saved the three seasons by hand, then ran `--offline`. In total that
+loaded 95,904 college player-seasons, 2008-2027. To do it again:
 
 1. Open `https://barttorvik.com/getadvstats.php?year=2024&csv=1` in your
    browser (it can show you the human check; the script can't pass it).
@@ -113,17 +114,34 @@ get around it. If running again doesn't get through, save each season by hand:
 **The model and the honest test** came out exactly as in the cloud run
 above (they only use 2010-2020).
 
-**New players (drafted 2021 onward), with this first run:** 191 college
-picks, college score against NBA minutes per season so far: **+0.28**,
-real pick **+0.52**, score after removing the pick **+0.03**. Same story
-on players the model never saw: sensible, but no edge over the teams.
+**Players drafted 2021 onward (never seen by the model):** 224 college
+picks. College score against NBA minutes per season so far: **+0.32**;
+real pick **+0.55**; score after removing the pick **+0.02**. Same story
+as 2010-2020: it ranks players sensibly, but it has no edge over the teams.
 
-One fix came out of this run. Without the 2024-2026 seasons, 2024-2026
-draftees were matched to an *older* college season (Ryan Kalkbrenner's
-and Alex Karaban's from 2023), so their scores weren't based on their
-final seasons. The script now only scores a draft class once its final
-college season is loaded. Those classes come back once the three files
-are saved.
+Our top 8 college picks per recent class, by score (real pick in brackets):
+
+| 2024 | 2025 | 2026 |
+|---|---|---|
+| Clingan 100 (#7) | Flagg 100 (#1) | Boozer 100 (#3) |
+| Filipowski 98 (#32) | Maluach 98 (#10) | Wagler 100 (#5) |
+| Sheppard 96 (#3) | Edgecombe 97 (#3) | **Allen Graves 100 (#19)** |
+| Edey 95 (#9) | Knueppel 97 (#4) | Caleb Wilson 100 (#4) |
+| Ryan Dunn 85 (#28) | Murray-Boyles 97 (#9) | Mara 98 (#12) |
+| Mogbo 84 (#31) | Queen 94 (#13) | Flemings 98 (#8) |
+| Furphy 84 (#35) | **Asa Newell 94 (#23)** | Burries 98 (#10) |
+| Castle 81 (#4) | Harper 92 (#2) | Steinbach 97 (#14) |
+
+Mostly the same names the teams took early. The ones the stats liked much
+more than the teams did (**bold**, plus 2024's Filipowski, Dunn, Mogbo and
+Furphy) are the model's "steal" calls. Step 9's early-NBA numbers are the
+check on them: Knueppel (step 9 early score 96) already backs up his
+college score.
+
+One fix came out of the first run. Before the 2024-2026 seasons were
+saved, those draftees were matched to an *older* college season (for
+example Kalkbrenner and Karaban to 2023). The script now only scores a
+draft class once its final college season is loaded.
 
 **The board (2026-27 season, about a month in, 2,267 regulars).** The
 top 10:
