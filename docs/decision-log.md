@@ -124,7 +124,7 @@ is called "dependency injection".)
 |---|---|---|
 | Basketball-Reference | Reliable, full salary history per player | Its data-use page forbids building tools from scraped data and it blocks bots; one page per player = 600+ requests |
 | Spotrac | The most detailed contract terms (years, options, guarantees) | Terms forbid scraping; sits behind bot protection |
-| HoopsHype / ESPN salary pages | One page per season, not per player | Terms restrict automated collection; layouts change; names only, no NBA IDs |
+| HoopsHype / ESPN salary pages | One page per season, per player | Terms restrict automated collection; layouts change; names only, no NBA IDs |
 | Published dataset ([gabriel1200/site_Data](https://github.com/gabriel1200/site_Data)) | Already collected; **carries the NBA's own player ID** on most rows, so it joins straight onto our database; 3 plain CSV files we download once | Maintained by one hobbyist; no licence file; **no 2024-25 season**; a few rows missing or without IDs |
 
 **Why the published dataset:** we don't scrape anyone's site: three files,
