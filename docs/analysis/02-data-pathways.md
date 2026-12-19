@@ -74,7 +74,7 @@ For the NBA analysis it gives size, so we can tell wings from bigs
 | source | what it is | seasons | terms | effort |
 |---|---|---|---|---|
 | [CollegeBasketballData.com](https://collegebasketballdata.com) (`cbbd` Python package) | player season stats, team ratings, play-by-play; lineups from 2023-24 | player season stats 2004-05 to 2024-25 (their data guide), so every one of our drafts | **clear and friendly**: personal and even commercial analysis allowed; you may not republish the raw data as a dataset; attribution appreciated. Free API key, 1,000 calls a month | medium-high |
-| BartTorvik (barttorvik.com) | the best free college player numbers: per-player BPM, defensive BPM, usage, rates, adjusted for opponent strength | player data from about 2008 | **no published terms found.** Its CSV links are public, but "public" isn't permission. Ask Bart Torvik before relying on it | medium-high |
+| BartTorvik (barttorvik.com) | the best free college player numbers: per-player BPM, defensive BPM, usage, rates, adjusted for opponent strength | player data from about 2008 | **no published terms found.** Quentin chose to use it (D43) | medium-high |
 | Kaggle "College Basketball Dataset" (Andrew Sundberg, `cbb.csv`) | **team-level only** (one row per team per season: adjusted offense/defense, wins, tournament result), not players | about 2013-2023 | check the license on the Kaggle page | low, but it only gives team strength |
 
 **The hard part for any college source** is joining college players to
