@@ -550,3 +550,24 @@ ways, so nothing is graded on players it learned from. "Beyond the pick
 test (the top or bottom 10% beat or miss their slot by 10+ points) is
 what a team would actually use. Either one passing in both directions
 counts. Anything else is written up as a "no".
+
+## Wing check (docs/analysis/05-wing-check.md)
+
+### D66. New wings are graded on the early, team-adjusted version of beat-the-slot, against a benchmark
+**Why:** the 2021-2024 wings haven't reached years 3-6, the outcome the
+wing model was trained on. Their first two seasons are what exists, and
+the team-adjusted early score (step 15) is our best early sign of years
+3-6. Because that target is noisier, the same model is also scored on it
+for the 2010-2020 wings (each half by the other half's model), so we know
+what "working" looks like on it (+0.17 to +0.21). The pass line, set
+before looking, is the usual one: +0.10 beyond the pick. Looks taken after
+the test (e.g. only wings who played) are written up as clues, not passes.
+
+### D67. Board wing flags use the no-pick wing model; flag = top 10% of 2010-2020 drafted wings
+**Why:** prospects have no pick yet, and the no-pick version did as well
+in step E (+0.25/+0.18). Scoring against the 2010-2020 drafted wings puts
+the number on the same 0-100 scale as step 10's prospect score, and the
+90+ line matches the top-10% flag test (D65). Only wings in the top 100
+of step 10's prospect score are listed, since flags on players nobody
+drafts aren't useful. Because the wing model didn't pass on new players
+(D66), flags are labelled "look closer", not calls.

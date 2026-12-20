@@ -32,6 +32,7 @@ How each grade is worked out, in plain words: [docs/steps/05-grades.md](docs/ste
 | 14 | Injuries and games missed in college | ✅ missing college games doesn't predict busts; injured picks who slid were often bargains ([step 14](docs/steps/14-games-missed.md)) |
 | 15 | Steal watch with rookie minutes adjusted for team quality | ✅ adjusted minutes beat raw (+0.51/+0.57 vs +0.43/+0.47 after the pick); 8 watch players change zone, e.g. Cody Williams to bust warning, Pelle Larsson to steal watch ([step 15](docs/steps/15-team-adjusted-minutes.md)) |
 | A2 | Mispricing plan A-E: who beats his draft slot? | ✅ only wings pass: two-way passing wings who weren't 3-point specialists beat their slot (+0.25/+0.18) ([results](docs/analysis/04-mispricing-results.md)) |
+| A3 | Wing check: the wing model on the 2021-24 wings, and wing flags on the 2026-27 board | ✅ not confirmed: +0.05/+0.08 beyond the pick on new wings vs +0.17/+0.21 on old ones; 5 board wings flagged as "look closer" ([wing check](docs/analysis/05-wing-check.md)) |
 | A1 | Analysis: which early NBA numbers predict steals and busts | ✅ PIE, minutes, TS%, plus-minus and FT% in the first 2 seasons predict seasons 3-6 better than draft position ([analysis 1](docs/analysis/01-early-signals.md)) |
 
 ## Quick start
@@ -106,6 +107,7 @@ tests/      Automated tests, run with `pytest`
 - [docs/analysis/02-data-pathways.md](docs/analysis/02-data-pathways.md): which new data to add next (defense, combine, college) and in what order
 - [docs/analysis/03-mispricing-plan.md](docs/analysis/03-mispricing-plan.md): plan to find where the draft is most likely to be wrong (approved)
 - [docs/analysis/04-mispricing-results.md](docs/analysis/04-mispricing-results.md): plan steps A-E results: only wings (6-6 to 6-8) pass
+- [docs/analysis/05-wing-check.md](docs/analysis/05-wing-check.md): the wing model on new wings (not confirmed) and wing flags on the 2026-27 board
 
 ## Data sources
 
