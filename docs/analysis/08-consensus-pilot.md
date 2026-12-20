@@ -80,3 +80,6 @@ a big edge: the board does slightly worse than the pick, and the
 "against the board" leaning points toward the teams being right. My
 recommendation is to **stop here** unless we want the extra years to make
 "teams beat the board" a firm result rather than a one-draft hint.
+
+**Decision (Quentin, 2026-12-20): stop here.** Consensus boards stay a pilot
+result; no more years will be collected by hand.

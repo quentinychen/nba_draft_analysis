@@ -661,5 +661,6 @@ fringe player look like a consensus pick).
 **Why:** one draft is 60 players, under the ~100 needed to pass (D69).
 Past boards have to be copied by hand from archives, so the pilot decides
 whether that's worth it. It showed the pick beating the board (+0.57 vs
-+0.52) and no edge beyond the pick (+0.08, luck range -0.15 to +0.33).
++0.52) and no edge beyond the pick (+0.08, luck range -0.15 to +0.33). Quentin
+chose to stop at the pilot (2026-12-20).
 
