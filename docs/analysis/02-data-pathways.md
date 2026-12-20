@@ -1,5 +1,9 @@
 # Analysis 2: which new data to add next, and in what order
 
+**Status (2026-12-20):** done except NBA defensive tracking (option A),
+which carries on as source 1 of the [new data plan](06-new-data-plan.md).
+Combine became step 7 and college became step 8.
+
 **Question (Quentin, 2026-12-19):** what else is there to do? Can we get
 defensive stats and other stats that aren't in the box score? He found a
 list of sources (NBA tracking endpoints in nba_api, CollegeBasketballData,
