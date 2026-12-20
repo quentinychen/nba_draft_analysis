@@ -27,8 +27,10 @@ from, adds anything beyond the pick: NBA defensive tracking, consensus
 big boards, and international and G League stats. The plan:
 [docs/analysis/06-new-data-plan.md](docs/analysis/06-new-data-plan.md).
 First results: [where picks came from](docs/analysis/07-where-picks-came-from.md)
-(step 0) and [NBA defense tracking](docs/steps/16-defense.md) (step 16: no
-improvement; plus-minus already carries what on/off adds).
+(step 0), [NBA defense tracking](docs/steps/16-defense.md) (step 16: no
+improvement; plus-minus already carries what on/off adds) and a
+[2020 consensus-board pilot](docs/analysis/08-consensus-pilot.md) (the real
+pick beat the experts' consensus, +0.57 vs +0.52).
 
 ## Findings
 
@@ -148,6 +150,7 @@ computer. Everything else runs anywhere once the data is there.
 | 13 | `python scripts\wing_check.py` | wing check and board flags | anywhere |
 | 14 | `python scripts\where_picks_came_from.py` | new-data step 0: where picks came from | anywhere |
 | 15 | `python scripts\defense.py` | step 16: NBA defense tracking and on/off | laptop |
+| 16 | `python scripts\consensus_pilot.py` | consensus big boards, 2020 pilot | anywhere |
 
 Each script's top comment says what it needs and its options (most have
 `--offline` to rebuild from saved downloads).
