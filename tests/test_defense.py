@@ -40,6 +40,15 @@ def test_defended_fg_combines_teams_as_expected_makes():
     assert t["all_dfg_diff"] == pytest.approx((0.45 * 100 + 0.40 * 50 - 50) / 150)
 
 
+def test_rim_file_uses_its_own_column_names():
+    # Real header of defend_rim_<season>.csv (LeagueDashPtDefend, "Less Than 6Ft").
+    d = pd.DataFrame({"CLOSE_DEF_PERSON_ID": [1], "SEASON": ["2015-16"], "FGM_LT_06": [300],
+                      "FGA_LT_06": [642], "LT_06_PCT": [0.467], "NS_LT_06_PCT": [0.594]})
+    t = defend_seasons(d, "rim").iloc[0]
+    assert t["rim_dfga"] == 642
+    assert t["rim_dfg_diff"] == pytest.approx((0.594 * 642 - 300) / 642)
+
+
 def _raw():
     onoff = _onoff([(1, 10, s, st, m, dr, nr) for s in ["2014-15", "2015-16", "2016-17", "2018-19"]
                     for st, m, dr, nr in [("On", 1000, 104.0, 3.0), ("Off", 2000, 108.0, -1.0)]])

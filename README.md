@@ -27,8 +27,8 @@ from, adds anything beyond the pick: NBA defensive tracking, consensus
 big boards, and international and G League stats. The plan:
 [docs/analysis/06-new-data-plan.md](docs/analysis/06-new-data-plan.md).
 First results: [where picks came from](docs/analysis/07-where-picks-came-from.md)
-(step 0) and [NBA defense tracking](docs/steps/16-defense.md) (step 16, in
-progress).
+(step 0) and [NBA defense tracking](docs/steps/16-defense.md) (step 16: no
+improvement; plus-minus already carries what on/off adds).
 
 ## Findings
 
@@ -56,18 +56,22 @@ progress).
    ([step 14](docs/steps/14-games-missed.md)) add about nothing beyond
    the pick. A college-only prospect score ranks new players worse than
    the real draft order (+0.32 vs +0.55).
-5. **"Who beats his slot" models fail** ([mispricing results](docs/analysis/04-mispricing-results.md)):
+5. **NBA defense tracking adds nothing** ([step 16](docs/steps/16-defense.md)):
+   on/off, defended FG% and hustle stats from the first two seasons don't
+   improve the early score, and second contracts follow PIE and minutes,
+   not on/off.
+6. **"Who beats his slot" models fail** ([mispricing results](docs/analysis/04-mispricing-results.md)):
    all picks, first round, second round, college improvement, guards and
    bigs.
 
 ### Small leads
-6. **College assist-to-turnover** is the one pre-draft number that beats
+7. **College assist-to-turnover** is the one pre-draft number that beats
    the slot in both halves (the Brunson profile). FT% is a tie-breaker.
-7. **Wings 6-6 to 6-8:** a model liking passing, FT%, defense and few
+8. **Wings 6-6 to 6-8:** a model liking passing, FT%, defense and few
    3-pointers passed on 2010-20 (+0.25 / +0.18) but reached only
    +0.05 / +0.08 on 2021-24 wings ([wing check](docs/analysis/05-wing-check.md)).
    Five 2026-27 wings are marked "look closer".
-8. **Busts** Bennett, Okafor and Wiseman shared weak college passing and
+9. **Busts** Bennett, Okafor and Wiseman shared weak college passing and
    poor early plus-minus.
 
 ### Known limits
@@ -77,7 +81,8 @@ progress).
   international picks miss their slot more often than college picks
   ([step 0](docs/analysis/07-where-picks-came-from.md)).
 - **Defense:** the outcome score leans on PIE, which rewards rebounding
-  bigs and misses perimeter defense.
+  bigs and misses perimeter defense. Step 16 tried on/off and tracking
+  data as a fix; second contracts still follow PIE, so it stays.
 - **Sample size:** 11 draft classes, so small groups (e.g. ~90 wings per
   half) can pass or fail by luck.
 

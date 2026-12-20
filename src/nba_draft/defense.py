@@ -216,12 +216,20 @@ def onoff_seasons(onoff: pd.DataFrame, min_minutes: float = MIN_ONOFF_MINUTES) -
     return out[cols]
 
 
+# LeagueDashPtDefend's rim file ("Less Than 6Ft") -> the overall file's names.
+RIM_COLUMNS = {"FGM_LT_06": "D_FGM", "FGA_LT_06": "D_FGA", "LT_06_PCT": "D_FG_PCT",
+               "NS_LT_06_PCT": "NORMAL_FG_PCT"}
+
+
 def defend_seasons(defend: pd.DataFrame, prefix: str) -> pd.DataFrame:
     """player_id, season, <prefix>_dfga, <prefix>_dfg_diff (usual FG% minus FG% vs him)."""
     cols = ["player_id", "season", f"{prefix}_dfga", f"{prefix}_dfg_diff"]
     if defend.empty:
         return pd.DataFrame(columns=cols)
-    d = defend.rename(columns={"CLOSE_DEF_PERSON_ID": "player_id", "SEASON": "season"})
+    # The "Overall" and "Less Than 6Ft" files name the same columns
+    # differently (checked on the real downloads): make them match.
+    d = defend.rename(columns={"CLOSE_DEF_PERSON_ID": "player_id", "SEASON": "season",
+                               **RIM_COLUMNS})
     # Rebuild "usual FG%" as expected makes, so traded players combine cleanly.
     d["exp_fgm"] = d["NORMAL_FG_PCT"] * d["D_FGA"]
     g = d.groupby(["player_id", "season"])[["D_FGM", "D_FGA", "exp_fgm"]].sum().reset_index()
