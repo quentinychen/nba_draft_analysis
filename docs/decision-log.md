@@ -571,3 +571,45 @@ the number on the same 0-100 scale as step 10's prospect score, and the
 of step 10's prospect score are listed, since flags on players nobody
 drafts aren't useful. Because the wing model didn't pass on new players
 (D66), flags are labelled "look closer", not calls.
+
+## 2026-12-20 · New direction: data from wherever players come from (docs/analysis/06-new-data-plan.md)
+
+### D68. The project's working thesis, and what the next data has to show
+**Decision:** the README now leads with one thesis: the draft is an
+efficient market for public pre-draft information, and its mistakes show
+up in the first two NBA seasons. New data is judged by whether it adds
+something **beyond the pick** under the same test as before (D65).
+**Why:** fifteen steps point the same way (H2 rejected, H3 supported), so
+stating it plainly makes the next question sharp: does data from places
+our tests never looked (defense tracking, consensus boards, international
+and G League stats) change it?
+
+### D69. New sources must pass a coverage gate before they can "pass"
+**Decision:** before testing a new source, count how many 2010-2020 picks
+it covers. Under about 100 picks with outcomes, the result is labelled
+"exploratory" and reported with a luck range, never as a pass. International
+stats are tested pooled (added to the model for all picks) as well as on
+their own group.
+**Why:** with ~60 players per half, chance alone moves a correlation by
+about ±0.13 (one standard error ≈ 1 / √n), which is larger than the +0.10
+pass line. The wing check (D66) showed how a small group can pass on one
+set of players and fade on the next.
+
+### D70. Recommended order: defense tracking, consensus boards, then international
+**Why:** defense tracking is the cheapest new data (same source and terms
+as step 4) and it fixes the outcome score itself (PIE misses perimeter
+defense), which every other test depends on. Consensus boards are the
+only data that cover every prospect whatever his route. International
+league stats need one loader per league and name matching, and will
+probably fall under the coverage gate (D69), so they come third, starting
+with the official, free EuroLeague/EuroCup API. Rejected: FIBA's data API
+(federations and partners only), Basketball-Reference (D18), RealGM and
+Eurobasket.com (no terms we can rely on for automated use).
+
+### D71. Docs are reorganized with an index, without renaming files
+**Decision:** `docs/README.md` groups every write-up as foundation (steps
+1-5), findings (after the draft / before the draft) and next. Older plans
+get a status line pointing to the new plan. No file is moved or renamed.
+**Why:** scripts, code comments and older docs link to these paths, so
+moving them would break links for no gain. An index tells the story in
+reading order while the numbers keep the order the work was done.

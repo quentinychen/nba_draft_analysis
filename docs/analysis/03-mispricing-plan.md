@@ -1,6 +1,8 @@
 # Plan: find where the draft is most likely to be wrong
 
 **Status:** approved by Quentin 2026-12-19. Steps A-E are done: see [04-mispricing-results.md](04-mispricing-results.md).
+Steps F (consensus boards), G (international) and H (defense tracking) move
+to the [new data plan](06-new-data-plan.md); I (Streamlit) is still open.
 
 ## Why a new goal
 Steps 7-14 asked "can we rank prospects better than NBA teams do?" The
