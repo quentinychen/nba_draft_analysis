@@ -43,3 +43,14 @@ WHERE player LIKE '%Bamba%'`), add a line, and re-run
 `python scripts/load_college.py --offline`. Players who never played a
 college game (Enes Kanter and Ricky Ledo were ruled ineligible) or played
 junior college (Jay Scrubb) can't be matched and stay unmatched.
+
+## club_countries.csv
+
+New-data step 0 (`scripts/where_picks_came_from.py`) reads a pick's country
+from the brackets in the NBA's club name, e.g. "KK Mega Leks (Serbia)". Seven
+clubs come with no country; this file adds it.
+
+| organization | country | why |
+|---|---|---|
+| KK Mega Vizura | Serbia | draft data left the country off (3 picks) |
+| ... | | 7 in all |
