@@ -645,3 +645,21 @@ League). "D-League" clubs count as the G League, so step 2's 118
 "international or other club" picks split into 113 international and 5 G
 League. Players who never came over count as reaching nothing, which is
 the team's real return on the pick.
+
+## Consensus boards: 2020 pilot (docs/analysis/08-consensus-pilot.md)
+
+### D75. Expert and stat-model consensus are built separately; unranked = one past the last rank
+**Why:** mock drafts and analysts' boards are people's judgement, which is
+what we want to compare with teams'. Stat models are built from public box
+scores, which steps 7-14 already tested, so mixing them in would blur the
+question. A source that left a player off its list thought he was worse
+than everyone it ranked, so he gets one place past its last rank rather
+than being ignored (ignoring him would let one friendly source make a
+fringe player look like a consensus pick).
+
+### D76. The 2020 pilot is exploratory; more years only if the pilot shows a reason
+**Why:** one draft is 60 players, under the ~100 needed to pass (D69).
+Past boards have to be copied by hand from archives, so the pilot decides
+whether that's worth it. It showed the pick beating the board (+0.57 vs
++0.52) and no edge beyond the pick (+0.08, luck range -0.15 to +0.33).
+

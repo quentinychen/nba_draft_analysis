@@ -4,7 +4,9 @@
 ([07-where-picks-came-from.md](07-where-picks-came-from.md)): NBL and G League
 can't be tested on 2010-2020, and EuroLeague/EuroCup alone would be
 exploratory. Step 1 (NBA defense, [step 16](../steps/16-defense.md)) is done: no
-improvement to the outcome or the early score. Next: consensus boards.
+improvement to the outcome or the early score. Step 2's 2020 pilot
+([08-consensus-pilot.md](08-consensus-pilot.md)) is done: the pick beat the
+public consensus, with nothing beyond the pick.
 
 ## The thesis this plan starts from
 After fifteen steps and three analyses, the project can defend one clear
