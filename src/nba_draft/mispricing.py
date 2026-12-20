@@ -253,7 +253,6 @@ def build_recent_training(conn: sqlite3.Connection, all_picks: pd.DataFrame, dra
     from nba_draft.availability import availability
     from nba_draft.college import add_college_features, load_aliases, match_college_picks
     from nba_draft.signals import early_profile
-    from nba_draft.watch import percentile_against, score_against_history
 
     d = drafts[drafts["organization_type"].fillna("").str.startswith("College")
                & (drafts["draft_year"] <= last_season_start - 1)]
@@ -272,12 +271,25 @@ def build_recent_training(conn: sqlite3.Connection, all_picks: pd.DataFrame, dra
 
     s = seasons[seasons["season"].str[:4].astype(int) <= last_season_start]
     prof = early_profile(s[s["player_id"].isin(final["player_id"])], d)
-    final = final.merge(prof, on="player_id", how="left")
-    final["early_min"] = final["early_min"].fillna(0)
-    scored = score_against_history(all_picks, final)
-    hist = all_picks["early_score"].dropna()
-    final["early_pct"] = percentile_against(hist, scored["early_score"]).fillna(0.0).to_numpy()
-    final["early_pct"] = np.where(scored["early_score"].isna(), 0.0, final["early_pct"])
-    final["early_slot_exp"] = slot_expectation(all_picks, final, "early_pct")
-    final["early_beat_slot"] = final["early_pct"] - final["early_slot_exp"]
-    return final
+    return add_early_target(final, prof, all_picks)
+
+
+def add_early_target(final: pd.DataFrame, prof: pd.DataFrame, all_picks: pd.DataFrame) -> pd.DataFrame:
+    """Add early_pct, early_slot_exp and early_beat_slot to `final` (one row per pick).
+
+    The early score is worked out on the NBA numbers alone (`prof`, from
+    early_profile) and only the result is joined back. `final` also holds
+    COLLEGE columns with the same names (mpg, ft_pct, ts...), so joining the
+    NBA numbers onto it would mix the two up.
+    """
+    from nba_draft.watch import percentile_against, score_against_history
+
+    nba = final[["player_id"]].merge(prof, on="player_id", how="left")
+    nba["early_min"] = nba["early_min"].fillna(0)
+    scored = score_against_history(all_picks, nba)[["player_id", "early_score"]]
+    out = final.merge(scored, on="player_id", how="left")
+    pct = percentile_against(all_picks["early_score"].dropna(), out["early_score"])
+    out["early_pct"] = pct.fillna(0.0)               # never reached 500 minutes = bottom
+    out["early_slot_exp"] = slot_expectation(all_picks, out, "early_pct")
+    out["early_beat_slot"] = out["early_pct"] - out["early_slot_exp"]
+    return out

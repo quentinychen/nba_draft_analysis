@@ -43,3 +43,53 @@ def test_honest_test_finds_a_planted_signal():
     assert "beyond-pick" in t.attrs["passed"] and (t["top10_vs_slot"] > 10).all()
     t0 = honest_test(df, ["noise"])
     assert t0.attrs["passed"] == ""
+
+
+def _nba_seasons(player_ids, start=2021):
+    """Two made-up NBA seasons per player, with every column early_profile reads."""
+    from nba_draft.stats import PLAYER_SEASON_COLUMNS
+    rows = []
+    for i, pid in enumerate(player_ids):
+        for k in range(2):
+            r = {c: 1.0 for c in PLAYER_SEASON_COLUMNS}
+            r.update({"player_id": pid, "season": f"{start + k}-{str(start + k + 1)[2:]}",
+                      "team_id": 1, "age": 20.0 + k, "gp": 60, "min": 900.0 + 300 * i,
+                      "pts": 400.0 + 100 * i, "fga": 350.0, "fta": 80.0, "ftm": 60.0,
+                      "poss": 1800.0, "plus_minus": -20.0 + 10 * i, "pie": 0.08 + 0.01 * i})
+            rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def test_recent_picks_get_an_early_target_from_nba_numbers_not_college_ones():
+    """The laptop path (step C with 2021-2024 picks), end to end on a tiny database.
+
+    College rows carry columns named like NBA ones (mpg, ft_pct); the early
+    score must come from the NBA seasons. This crashed with KeyError 'mpg'.
+    """
+    import sqlite3
+    from nba_draft.db import init_db
+    from nba_draft.mispricing import build_recent_training
+
+    conn = sqlite3.connect(":memory:")
+    init_db(conn)
+    names = ["Al Wing", "Bo Guard", "Cy Big"]
+    conn.executemany(
+        "INSERT INTO college_player_seasons (torvik_id, season, player, team, conf, exp, g, "
+        "min_pct, mpg, ft_pct, ts, bpm, ast, tov, three_a, two_a, rim_a, inches) "
+        "VALUES (?, 2021, ?, 'State', 'ACC', 'So', 30, 70, 31.5, 0.8, 57, 6, 15, 10, 100, 200, 80, 79)",
+        [(i + 1, n) for i, n in enumerate(names)])
+    drafts = pd.DataFrame({"player_id": [10, 11, 12], "player_name": names, "draft_year": 2021,
+                           "overall_pick": [5, 6, 7], "organization_type": "College/University"})
+    rng = np.random.default_rng(0)
+    hist = pd.DataFrame({"player_id": range(100, 160), "overall_pick": np.resize(np.arange(1, 61), 60),
+                         "early_min": 1500.0, "mpg": rng.uniform(10, 30, 60),
+                         "pie": rng.uniform(0.05, 0.13, 60), "ts_pct": rng.uniform(0.48, 0.6, 60),
+                         "plus_minus_100": rng.normal(0, 5, 60), "ft_pct": rng.uniform(0.6, 0.9, 60)})
+    hist["early_score"] = rng.uniform(0, 100, 60)
+    hist["early_pct"] = hist["early_score"].rank(pct=True)
+
+    out = build_recent_training(conn, hist, drafts, _nba_seasons([10, 11, 12]), 2025)
+    assert list(out["player_id"]) == [10, 11, 12]
+    assert out["early_beat_slot"].notna().all() and out["early_pct"].between(0, 1).all()
+    assert (out["mpg"] == 31.5).all()                       # college minutes left untouched
+    assert out.set_index("player_id")["early_pct"].is_monotonic_increasing   # better NBA numbers, higher
