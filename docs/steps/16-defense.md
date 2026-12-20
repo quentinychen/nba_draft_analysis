@@ -1,8 +1,9 @@
 # Step 16: NBA defensive tracking and on/off
 
 **Plan:** [new data plan](../analysis/06-new-data-plan.md), source 1.
-**Status:** code and tests done; waiting on the laptop download for real
-results.
+**Status:** done 2026-12-20. Real data: 516 files downloaded on the laptop,
+8,067 player-seasons. **Answer: no.** Defense numbers don't improve the
+outcome or the early score.
 
 ## Why
 Our outcome score, "impact minutes", is minutes x PIE. PIE is built from
@@ -65,6 +66,11 @@ start in 2016-17, so the 2010-15 drafts barely have them; for those pieces
 the halves are odd vs even draft years instead (D72).
 
 ## Run it (laptop)
+The first real run crashed after all the downloads finished. The rim
+file names its columns differently (`FGA_LT_06`, `NS_LT_06_PCT` ...) from
+the overall file. That's fixed, with a test using the real header. A rerun
+uses the saved files.
+
 ```powershell
 git pull
 python scripts\defense.py
@@ -78,8 +84,68 @@ saved files.
 2. A spot check: Draymond, Gobert, Bridges, Smart, Thybulle, Bennett.
 3. Q1 and Q2 tables.
 
-## Results
-Waiting on the laptop run.
+## Results (real data, 2026-12-20)
+
+**The data looks right.** Every season has 377-446 players with qualifying
+on/off, and 492 of our picks have on/off in some season. Spot check, first
+two seasons (bigger = better defense):
+
+| player | pick | team defense on-off | opp. FG% drop | at the rim |
+|---|---|---|---|---|
+| Rudy Gobert | 27 | **+7.9** | +4 pts | **+11 pts** |
+| Draymond Green | 35 | **+4.4** | +4 pts | +1 pt |
+| Mikal Bridges | 10 | +2.4 | -4 pts | 0 |
+| Anthony Bennett | 1 | -1.4 | -6 pts | -8 pts |
+
+One check says LOOK: 126 of 6,895 player-seasons have a defended-FG% gap
+beyond ±25 points. These are players who defended a handful of shots; the
+code weights by shots defended, so they barely count.
+
+**Q1. A better outcome? No.** Agreement with the second contract (share of
+the cap), after removing the pick:
+
+| outcome (years 3-6) | 2010-15 | 2016-20 |
+|---|---|---|
+| PIE impact minutes (the one we use) | **+0.85** | **+0.85** |
+| two-way (PIE + on/off) | +0.65 | +0.67 |
+| on/off impact | +0.23 | +0.28 |
+| team-defense on/off impact | -0.06 | -0.09 |
+
+What teams pay follows minutes and box-score production, not on/off, and
+not team defense with the player on the floor. So the PIE-based outcome
+stays. That doesn't prove PIE sees defense; it says the market and PIE
+agree, and on/off adds mostly noise to both.
+
+**Q2. A better early score? No.** No defense piece raised the early score
+by +0.03 in both halves, against either outcome. Alone, against the outcome
+we use (beyond the pick):
+
+| early piece (first 2 seasons) | half 1 | half 2 | passes |
+|---|---|---|---|
+| team net rating, on minus off | +0.14 | +0.30 | yes, alone |
+| opponents' FG% drop when he defends | +0.15 | +0.04 | no |
+| same, at the rim | +0.15 | +0.07 | no |
+| team defense, on minus off | -0.10 | -0.12 | no (wrong way) |
+| deflections per 36 (odd/even years) | -0.01 | +0.06 | no |
+| contests per 36 (odd/even years) | +0.01 | -0.11 | no |
+
+Net on/off works alone, but it adds nothing to the score. The score
+already has on-court plus-minus per 100, which carries the same
+information. Adding it lowered the score a little (+0.58/+0.70 went to
++0.53/+0.68).
+
+### What it means
+- **The early score is already as good as public NBA data makes it.** It
+  stays as it is: team-adjusted minutes, PIE, TS%, plus-minus and FT%.
+- **Defense tracking numbers are noisy over two seasons.** Defended FG%
+  only helped in the 2010-15 drafts. Team defense on/off even pointed the
+  wrong way, probably because it depends on who a rookie shares the floor
+  with.
+- **For the thesis:** a second "no" from new data. The edge in the first two
+  NBA seasons comes from minutes, efficiency and plus-minus, which the
+  existing score already has.
+- **Next in the plan:** consensus big boards (source 2), the only other
+  source that passes the coverage gate.
 
 ## Code
 `src/nba_draft/defense.py` (download, build, tests), `scripts/defense.py`,
