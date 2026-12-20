@@ -19,7 +19,9 @@ What it does:
      their NBA minutes so far.
   5. Builds the board for the current college season.
   6. Prints the report (saved to data/prospect_report.txt) and writes every
-     regular's score to data/prospect_board.csv (open it in Excel).
+     regular's score to data/prospect_board.csv (open it in Excel), with the
+     wing check's wing_score / wing_flag for the 6-6 to 6-8 players
+     (scripts/wing_check.py has the full wing write-up).
 """
 
 import argparse
@@ -42,7 +44,12 @@ from nba_draft.prospects import (  # noqa: E402
 from nba_draft.prospects_report import build_prospect_report  # noqa: E402
 from nba_draft.stats import all_seasons, build_player_seasons, read_raw_stats  # noqa: E402
 from nba_draft.torvik_live import download_live, read_live  # noqa: E402
+from nba_draft.mispricing import build_mispricing_table  # noqa: E402
+from nba_draft.shot_profile import size_group  # noqa: E402
 from nba_draft.watch import BUST_BENCHMARKS, load_watch_drafts  # noqa: E402
+from nba_draft.wing_check import (  # noqa: E402
+    NO_PICK_FEATURES, WINGS, add_wing_scores, board_career_share, fit_group_model,
+)
 
 RECENT_DRAFTS = list(range(2021, 2027))
 REPORT_PATH = DATA_DIR / "prospect_report.txt"
@@ -101,6 +108,15 @@ def main() -> int:
     REPORT_PATH.write_text(report, encoding="utf-8")
     cols = ["player", "team", "conf", "exp", "inches", "g", "min_pct", "bpm", "ts", "ast_tov",
             "rec", "prospect_score", "comps"]
+    if not everyone.empty:
+        # Wing check (docs/analysis/05-wing-check.md, D67): the mispricing wing
+        # model's score for every 6-6 to 6-8 regular; blank for everyone else.
+        wing_history, _ = build_mispricing_table(conn)
+        wing_history["size_group"] = size_group(wing_history["inches"])
+        everyone["career_share"] = everyone["torvik_id"].map(board_career_share(college, board_season))
+        everyone = add_wing_scores(everyone, wing_history,
+                                   fit_group_model(wing_history, WINGS, NO_PICK_FEATURES))
+        cols += ["wing_score", "wing_flag"]
     everyone[cols].to_csv(CSV_PATH, index=False, encoding="utf-8-sig")
     print(f"(Report saved to {REPORT_PATH}; all {len(everyone)} regulars in {CSV_PATH})")
     conn.close()

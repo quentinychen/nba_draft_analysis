@@ -101,6 +101,11 @@ Diebler (#51: 29 to 14), Justin Anderson (#21: 60 to 45).
   wing flags hold.
 
 ## Next
+**Update 2026-12-20:** the laptop run of step C is done (adding 178 picks
+from 2021-2025 doesn't make it pass: +0.08/+0.06), and the wing check is
+in [05-wing-check.md](05-wing-check.md): the wing model did **not** pass
+on the 2021-2024 wings.
+
 1. **Laptop run** of `scripts\mispricing.py`: step C with the 2021-2024 picks.
 2. **Wing check on new players:** score the 2021-2024 college wings with
    this model and compare with their team-adjusted early score. Then add
