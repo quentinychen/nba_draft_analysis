@@ -613,3 +613,35 @@ get a status line pointing to the new plan. No file is moved or renamed.
 **Why:** scripts, code comments and older docs link to these paths, so
 moving them would break links for no gain. An index tells the story in
 reading order while the numbers keep the order the work was done.
+
+## Step 16: NBA defense tracking and on/off (docs/steps/16-defense.md)
+
+### D72. A "two-way" outcome, and odd/even halves for tracking pieces
+**Decision:** the new outcome for seasons 3-6 is the average of two
+percentiles: PIE impact minutes (the old outcome) and on/off impact
+(minutes on x net rating on minus off). Defense pieces that only exist for
+later drafts (hustle stats from 2016-17) are tested on odd vs even draft
+years instead of 2010-15 vs 2016-20.
+**Why:** on/off alone is noisy (it depends on teammates and lineups), and
+PIE alone misses perimeter defense; averaging the two keeps what each does
+well. Both still reward playing time, so a washout stays at the bottom.
+Odd/even halves keep the "fit on one half, test on the other" idea when one
+era has almost no data.
+
+### D73. A defense piece joins the early score only if it adds +0.03 in both halves
+**Why:** the early score already reaches +0.58 / +0.70 beyond the pick, so
+a new part can't be judged by the usual +0.10 bar on its own. What matters
+is whether the score gets better. +0.03 is about the smallest gain that
+isn't just a few players swapping ranks; step 15's minutes fix gained
++0.08 to +0.10.
+
+## New-data step 0: where picks came from (docs/analysis/07-where-picks-came-from.md)
+
+### D74. Picks are grouped by route and league from the NBA's own club names
+**Why:** the draft data already names each club with its country in
+brackets, so no new source is needed. Countries are grouped into the league
+their clubs mostly play in (Serbia, Croatia and Slovenia share the ABA
+League). "D-League" clubs count as the G League, so step 2's 118
+"international or other club" picks split into 113 international and 5 G
+League. Players who never came over count as reaching nothing, which is
+the team's real return on the pick.

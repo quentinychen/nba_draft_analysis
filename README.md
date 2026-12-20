@@ -26,6 +26,9 @@ from the same public places teams read. The new direction asks whether
 from, adds anything beyond the pick: NBA defensive tracking, consensus
 big boards, and international and G League stats. The plan:
 [docs/analysis/06-new-data-plan.md](docs/analysis/06-new-data-plan.md).
+First results: [where picks came from](docs/analysis/07-where-picks-came-from.md)
+(step 0) and [NBA defense tracking](docs/steps/16-defense.md) (step 16, in
+progress).
 
 ## Findings
 
@@ -68,9 +71,11 @@ big boards, and international and G League stats. The plan:
    poor early plus-minus.
 
 ### Known limits
-- **Players who skipped college** (118 international picks, 18%) are
-  invisible to every pre-draft test, and that's where Jokić, Giannis and
-  Gobert came from.
+- **Players who skipped college** (113 international picks, 17%, plus 5
+  from the G League and 7 from high school) are invisible to every
+  pre-draft test. Jokić, Giannis and Gobert came from there, but as a group
+  international picks miss their slot more often than college picks
+  ([step 0](docs/analysis/07-where-picks-came-from.md)).
 - **Defense:** the outcome score leans on PIE, which rewards rebounding
   bigs and misses perimeter defense.
 - **Sample size:** 11 draft classes, so small groups (e.g. ~90 wings per
@@ -136,6 +141,8 @@ computer. Everything else runs anywhere once the data is there.
 | 11 | `python scripts\shot_profile.py`, `age_at_draft.py`, `availability.py` | steps 11, 12, 14 | age: laptop; others anywhere |
 | 12 | `python scripts\mispricing.py` | mispricing steps A-E | anywhere |
 | 13 | `python scripts\wing_check.py` | wing check and board flags | anywhere |
+| 14 | `python scripts\where_picks_came_from.py` | new-data step 0: where picks came from | anywhere |
+| 15 | `python scripts\defense.py` | step 16: NBA defense tracking and on/off | laptop |
 
 Each script's top comment says what it needs and its options (most have
 `--offline` to rebuild from saved downloads).

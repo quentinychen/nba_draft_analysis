@@ -1,7 +1,10 @@
 # Plan 6: new data that could find good players wherever they come from
 
-**Status:** plan only (2026-12-20). Nothing here has been downloaded or
-built yet. Quentin asked for the plan first, then a go/no-go on each step.
+**Status:** approved 2026-12-20. Step 0 is done
+([07-where-picks-came-from.md](07-where-picks-came-from.md)): NBL and G League
+can't be tested on 2010-2020, and EuroLeague/EuroCup alone would be
+exploratory. Step 1 (NBA defense) is built ([step 16](../steps/16-defense.md))
+and waiting on the laptop download.
 
 ## The thesis this plan starts from
 After fifteen steps and three analyses, the project can defend one clear

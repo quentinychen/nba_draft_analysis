@@ -59,4 +59,6 @@ Step 6 (the Streamlit app) is still a placeholder page: see "Next" below.
 | doc | status |
 |---|---|
 | [analysis/06-new-data-plan.md](analysis/06-new-data-plan.md) | **current plan**: NBA defensive tracking, consensus boards, international leagues, G League; each tested the same way (D65, D69) |
+| [analysis/07-where-picks-came-from.md](analysis/07-where-picks-came-from.md) | **step 0 done**: 113 international picks (half in 3 leagues) miss their slot more often than college picks; only defense tracking and consensus boards can pass the coverage gate |
+| [steps/16-defense.md](steps/16-defense.md) | **step 16 (source 1)**: NBA defense tracking and on/off; code ready, waiting on the laptop download |
 | Step 6: Streamlit app | not started; a placeholder page in `app/` |
