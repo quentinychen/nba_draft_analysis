@@ -11,6 +11,12 @@ venv/
 data/*
 !data/.gitkeep
 
+# Safety net: databases and secrets stay out wherever they're saved.
+*.db
+*.sqlite*
+.env
+.env.*
+
 # Editor / OS clutter
 .DS_Store
 .vscode/

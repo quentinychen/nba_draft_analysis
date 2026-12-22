@@ -664,3 +664,31 @@ whether that's worth it. It showed the pick beating the board (+0.57 vs
 +0.52) and no edge beyond the pick (+0.08, luck range -0.15 to +0.33). Quentin
 chose to stop at the pilot (2026-12-20).
 
+## 2026-12-22 · README for outside readers
+
+### D77. The README is written for someone who doesn't know the project or basketball
+**What changed, and why:**
+- **"I", not "we".** It's one person's project, and "we" made that unclear.
+  The step write-ups and this log keep their original wording, because they
+  are the record written as the work happened.
+- **Every number says what it is.** Pairs such as +0.58 / +0.70 now name the
+  half of the drafts they come from. Checking them turned up two unclear
+  spots. The +0.05 / +0.08 wing result was two versions of the model (with
+  and without the pick), not two halves. The +0.53 on 2021-23 players is
+  against minutes per season since, not seasons 3-6.
+- **A table explains the year ranges** (2021-23, 2021-24 and so on). They
+  differ because each check needs a different number of finished seasons.
+- **The pass rule is stated in full.** D65 has two ways to pass; the README
+  only mentioned one.
+- **Tests, tables and decisions are counted from the repo:** 132 tests as
+  pytest runs them (127 test functions, some run on several inputs), 20 test
+  files, 14 tables. Update the README when these change.
+- **Two charts** in `docs/figures/`, drawn by `scripts/make_figures.py` from
+  group summaries already in steps 5 and 9. No raw salary or player rows,
+  which keeps to D18.
+- **`.gitignore` also blocks `*.db`, `*.sqlite*` and `.env` files** anywhere in the repo,
+  not only in `data/`. None had ever been committed; this is a safety net.
+- **A "How this project was built" section** says what Quentin did and what
+  Claude Code did, including that it wrote most of the code. The commit
+  history shows the same, so the README should too. Quentin approved the
+  wording (2026-12-22).

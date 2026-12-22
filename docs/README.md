@@ -17,6 +17,7 @@ tests that failed) → [the new data plan](analysis/06-new-data-plan.md).
 |---|---|
 | [decision-log.md](decision-log.md) | every choice (D1, D2, ...) and why, newest at the bottom |
 | [schema.md](schema.md) | what each database table holds |
+| [figures/](figures) | the README's charts, drawn by `scripts/make_figures.py` |
 
 ## 1. Foundation: the data and the grades (steps 1-5)
 Building the database: who was drafted, what they were paid, what they
