@@ -9,3 +9,6 @@ pandas>=2.2        # Tables in Python ("DataFrames"): load, clean, join and summ
 streamlit>=1.40    # Turns a Python script into a small web app (step 6 of the roadmap)
 pytest>=8.0        # Runs the automated tests in tests/
 pyarrow>=15.0     # Reads ".parquet" files, the format the BartTorvik college data comes in (step 8)
+
+# Optional, only for redrawing the README charts (scripts/make_figures.py):
+#   pip install matplotlib
