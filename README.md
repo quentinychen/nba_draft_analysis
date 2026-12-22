@@ -175,6 +175,19 @@ Details: [docs/steps/05-grades.md](docs/steps/05-grades.md).
   entries, each with the reason and often the options I turned down. Good
   ones to start with: the pass rule (D65) and the choice of salary source (D18).
 
+## How this project was built
+I wanted to see if I could build something that figures out the best player
+to draft, based on each player's specific skillset. I also used the project
+to learn data analysis. I set the research questions, chose the data sources
+and which ideas to test or drop, approved the pass rule before the
+mispricing tests were run, ran the NBA data downloads on my own laptop, and
+decided on the conclusions.
+
+I used Claude Code as a coding partner. It wrote most of the code, especially
+where my own learning fell short. It also fact-checked results against the
+data and found and fixed bugs. The choices and the reasons for them are in
+the [decision log](docs/decision-log.md).
+
 ## Read more
 - **[docs/README.md](docs/README.md): index of every write-up**, grouped
   as foundation (steps 1-5), findings, and next.

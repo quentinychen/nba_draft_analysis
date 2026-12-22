@@ -688,3 +688,7 @@ chose to stop at the pilot (2026-12-20).
   which keeps to D18.
 - **`.gitignore` also blocks `*.db`, `*.sqlite*` and `.env` files** anywhere in the repo,
   not only in `data/`. None had ever been committed; this is a safety net.
+- **A "How this project was built" section** says what Quentin did and what
+  Claude Code did, including that it wrote most of the code. The commit
+  history shows the same, so the README should too. Quentin approved the
+  wording (2026-12-22).
