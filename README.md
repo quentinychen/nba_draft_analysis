@@ -1,10 +1,10 @@
 # NBA Draft Value
 
-Which NBA draft picks give the most production per dollar, what makes
-those players good, and can anyone tell **before the draft**?
+A personal project I built because I wanted to know which NBA draft picks
+give the most production per dollar, what makes those players good, and
+whether anyone could tell **before the draft**.
 
-My personal data project on every pick from the 2010-2020 drafts (660
-players). Later classes, 2021 onward, are not part of the 660. I keep them
+It covers every pick from the 2010-2020 drafts (660 players). Later classes, 2021 onward, are not part of the 660. I keep them
 separate as a check on players the models never saw. Built with Python,
 nba_api, SQLite and pandas.
 
@@ -12,17 +12,19 @@ nba_api, SQLite and pandas.
 automated tests, and a [decision log](docs/decision-log.md) of 77 choices with
 the reason for each ([details](#testing-schema-and-decisions)).
 
-## The thesis
+## What I found
 
-> **The NBA draft is an efficient market for public pre-draft information.
-> Its mistakes become visible only after players play: the first two NBA
-> seasons correct the pick.**
+**The public pre-draft numbers I tested told me very little that the pick
+didn't already. A player's first two NBA seasons told me a lot more.** That
+doesn't prove nobody can beat the draft, only that I couldn't with this data.
 
-| hypothesis | verdict |
+"H" is short for hypothesis, an idea I tested.
+
+| idea | what happened |
 |---|---|
 | H1. Where a player is picked sets his value per dollar | **Supported.** Picks 11-30 give the most production per dollar |
-| H2. Public pre-draft numbers predict who beats his draft slot | **Rejected.** College stats, combine, age, shot profile and games missed add about 0 beyond the pick |
-| H3. The first two NBA seasons, adjusted for team quality, predict seasons 3-6 better than the pick | **Supported.** +0.58 (2010-15 drafts) / +0.70 (2016-20 drafts) beyond the pick, and it held on 2021-23 players it never saw |
+| H2. Public pre-draft numbers predict who beats his draft slot | **Rejected.** College stats, combine, age, shot profile and games missed add about 0 beyond the pick, apart from a small lead in college assist-to-turnover ([finding 7](#small-leads)) |
+| H3. The first two NBA seasons, adjusted for team quality, predict seasons 3-6 better than the pick | **Supported.** +0.58 (2010-15 drafts) / +0.70 (2016-20 drafts) beyond the pick. On 2021-23 players it never saw, I could only check a plain correlation: +0.53, close to the matching +0.56 for 2010-20 |
 | H4. Some narrow pre-draft profile is mispriced | **Unresolved.** Wings 6-6 to 6-8 passed on 2010-20 but not on 2021-24 |
 
 The +/- numbers are correlations: 0 means no link, 1 a perfect one.
@@ -71,7 +73,9 @@ NBA impact in seasons 3-6).
    seasons) predicts seasons 3-6 at +0.58 (2010-15 drafts) / +0.70 (2016-20
    drafts) after accounting for the pick. On the 2021-23 classes it had never
    seen, it correlates +0.53 with their minutes per season since
-   ([step 9](docs/steps/09-watch-list.md)). It works for any player who
+   ([step 9](docs/steps/09-watch-list.md)). That's a plain correlation, with
+   the pick not removed, so compare it with +0.56 for 2010-20 and not with
+   +0.58 / +0.70. It works for any player who
    reaches the NBA, from college, overseas or the G League.
 3. **Team situation doesn't make a rookie** ([step 13](docs/steps/13-team-context.md)).
    Team record and coaching changes don't matter beyond the pick, but bad
@@ -103,8 +107,10 @@ NBA impact in seasons 3-6).
    pick as an input ([wing check](docs/analysis/05-wing-check.md)). Five wings
    playing college basketball in 2026-27, not drafted yet, are marked "look
    closer".
-9. **Busts** Bennett, Okafor and Wiseman shared weak college passing and
-   poor early plus-minus.
+9. **Busts** Bennett, Okafor and Wiseman all had poor plus-minus in their
+   first two NBA seasons. Bennett and Okafor also had weak college passing
+   numbers, but so did top picks who turned out fine, so it's no more than a
+   warning sign. Wiseman played only 3 college games, too few to judge.
 
 ### Known limits
 - **Players who skipped college** (113 international picks, 17%, plus 5
