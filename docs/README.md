@@ -6,7 +6,7 @@ to them), so the step numbers are in the order the work was done, not
 the order you'd read it.
 
 **Reading order if you're new:** the [project README](../README.md)
-(thesis and findings) → [step 5](steps/05-grades.md) (how a pick is
+(findings) → [step 5](steps/05-grades.md) (how a pick is
 graded) → [analysis 1](analysis/01-early-signals.md) and
 [step 15](steps/15-team-adjusted-minutes.md) (the result that works) →
 [mispricing results](analysis/04-mispricing-results.md) (the pre-draft
